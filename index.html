@@ -1,0 +1,3137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Настройки</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :root {
+    --bg: #000000;
+    --card: #171717;
+    --divider: #262626;
+    --text: #f5f5f5;
+    --text-muted: #9a9a9a;
+    --accent-blue: #3b82f6;
+    --accent-green: #22c55e;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .app {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+    padding-top: env(safe-area-inset-top, 10px);
+    padding-bottom: 92px;
+  }
+
+  /* Views */
+  .view {
+    display: none !important;
+  }
+  .view.active {
+    display: block !important;
+  }
+  .view.active {
+    display: block;
+  }
+
+  /* Settings Home */
+  .settings-title {
+    font-size: 28px;
+    font-weight: 600;
+    padding: 20px 22px 14px;
+    letter-spacing: -0.4px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 26px;
+    padding: 6px 20px;
+    margin: 0 10px 14px;
+  }
+  .card-padded {
+    padding: 18px 20px;
+  }
+  .profile-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    cursor: pointer;
+  }
+  .profile-name {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .profile-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .profile-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #93c5fd 0%, #c7d2fe 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .settings-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--divider);
+    cursor: pointer;
+  }
+  .settings-item:last-child {
+    border-bottom: none;
+  }
+  .item-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    flex-shrink: 0;
+    font-size: 14px;
+    color: #fff;
+  }
+  .item-label {
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.25;
+    flex: 1;
+  }
+  .item-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .update-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f97316;
+    display: inline-block;
+    margin-left: 6px;
+    vertical-align: top;
+  }
+
+  /* Samsung Account Profile View */
+  .top-action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px 4px;
+  }
+  .top-nav-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px 10px;
+  }
+  .top-nav-title h1 {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .account-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 22px 20px;
+  }
+  .account-title {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  .account-avatar-sm {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #d4d4d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-caption {
+    font-size: 14px;
+    font-weight: 500;
+    color: #d4d4d4;
+    padding: 12px 22px 8px;
+  }
+  .logout-btn {
+    width: calc(100% - 28px);
+    margin: 10px 14px 20px;
+    padding: 15px;
+    border-radius: 999px;
+    border: none;
+    background: #2c2c2e;
+    color: #f5f5f5;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Warranty & Support View */
+  .device-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 26px;
+  }
+  .device-illustration {
+    margin-bottom: 18px;
+  }
+  .device-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .pill-btn {
+    background: #2c2c2e;
+    color: #f5f5f5;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 26px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Floating Search Bar */
+  .floating-search-wrap {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 64px);
+    max-width: 366px;
+    z-index: 70;
+  }
+  .floating-search {
+    display: flex;
+    align-items: center;
+    background: rgba(34, 34, 38, 0.92);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 11px 18px;
+    gap: 10px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  }
+  .floating-search input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f5f5f5;
+    font-size: 16px;
+  }
+  .floating-search input::placeholder {
+    color: #b3b3b3;
+  }
+
+  /* Battery Views */
+  .hero-title {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 500;
+    padding: 40px 16px 32px;
+    letter-spacing: -0.3px;
+  }
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    padding: 0 18px 16px;
+  }
+  .back-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 28px;
+  }
+  .back-btn.filled {
+    background: #1c1c1e;
+  }
+  .battery-summary {
+    padding: 0 20px;
+  }
+  .battery-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .battery-percent {
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    cursor: pointer;
+  }
+  .battery-remaining {
+    font-size: 14px;
+    color: #d4d4d4;
+  }
+  .progress-track {
+    width: 100%;
+    height: 22px;
+    background: #1f1f1f;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 33%;
+    background: linear-gradient(90deg, #16a34a 0%, #4ade80 100%);
+    border-radius: 12px;
+    transition: width 0.35s ease;
+  }
+  .battery-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 22px;
+  }
+  .info-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid #888;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #ccc;
+    flex-shrink: 0;
+  }
+  .power-save-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto 24px;
+    padding: 12px 24px;
+    background: #1e1e24;
+    border: 1px solid #3c3c46;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.16);
+  }
+  .power-save-pill.active {
+    background: #1e3a5f;
+    border-color: #3b82f6;
+  }
+  .dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .meta-line {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .graph-wrap {
+    margin: 18px 0 12px;
+  }
+  .graph-svg {
+    width: 100%;
+    height: 145px;
+    display: block;
+  }
+  .graph-footer {
+    text-align: right;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    padding-right: 26px;
+  }
+  .legend {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot-solid {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #bfdbfe;
+  }
+  .dot-est {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #52525b;
+  }
+  .dot-dashed {
+    width: 12px;
+    border-top: 2px dotted #60a5fa;
+  }
+  .usage-header {
+    margin: 18px 0 8px;
+    font-size: 14px;
+    color: #d4d4d4;
+  }
+  .app-row {
+    display: flex;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--divider);
+  }
+  .app-row:last-child {
+    border-bottom: none;
+  }
+  .app-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-right: 14px;
+    flex-shrink: 0;
+  }
+  .app-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .app-name {
+    font-size: 16px;
+    color: var(--text);
+  }
+  .app-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .app-pct {
+    font-size: 15px;
+    color: #d4d4d4;
+  }
+  .details-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #e5e5e5;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 16px 0 4px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--divider);
+    cursor: pointer;
+  }
+  .setting-row:last-child {
+    border-bottom: none;
+  }
+  .setting-title {
+    font-size: 17px;
+  }
+  .setting-sub {
+    font-size: 13px;
+    color: var(--accent-blue);
+    margin-top: 3px;
+  }
+  .switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: #52525b;
+    border-radius: 999px;
+    transition: 0.2s;
+  }
+  .slider:before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 2px;
+    top: 2px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+  .switch input:checked + .slider {
+    background: var(--accent-blue);
+  }
+  .switch input:checked + .slider:before {
+    transform: translateX(20px);
+  }
+  .details-header-title {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 10px 0 12px;
+  }
+  .details-subline {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .section-label {
+    font-size: 15px;
+    color: #e5e5e5;
+    margin: 22px 0 8px;
+    font-weight: 500;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 120;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-sheet {
+    width: 100%;
+    max-width: 430px;
+    background: #1c1c1e;
+    border-radius: 26px 26px 0 0;
+    padding: 22px 20px 30px;
+  }
+  .modal-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .modal-option {
+    padding: 14px 4px;
+    border-bottom: 1px solid #2c2c2e;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+  }
+  .modal-option:last-child {
+    border-bottom: none;
+  }
+  .modal-close {
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    background: #2c2c2e;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .range-input {
+    width: 100%;
+    margin: 14px 0;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SETTINGS HOME VIEW -->
+  <div id="settingsHomeView" class="view active">
+    <div class="settings-title">Настройки</div>
+
+    <!-- Profile -->
+    <div class="card profile-card" onclick="showView('accountView')">
+      <div>
+        <div class="profile-name">Данил Симанович</div>
+        <div class="profile-sub">Samsung account</div>
+      </div>
+      <div class="profile-avatar">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#ffffff">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="settingsSectionsContainer"></div>
+
+    <!-- Floating Search Bar -->
+    <div class="floating-search-wrap">
+      <div class="floating-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3b3b3" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Поиск" oninput="filterSettings(this.value)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#e5e5e5">
+          <rect x="9" y="3" width="6" height="11" rx="3"/>
+          <path d="M6 11a6 6 0 0 0 12 0" fill="none" stroke="#e5e5e5" stroke-width="2"/>
+          <line x1="12" y1="17" x2="12" y2="21" stroke="#e5e5e5" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINGLE APP USAGE DETAIL VIEW -->
+  <div id="duAppDetailView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="goBackFromAppDetail()">‹</button>
+      <h1 id="duAppDetailTitle">Приложение</h1>
+    </div>
+
+    <!-- Date selector row (dynamic current week) -->
+    <div id="duAppDetailDateRow" style="display:flex;justify-content:space-between;align-items:center;padding:8px 18px 16px;"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 20px 10px;">
+      <span id="duAppDetailDateLabel" style="font-size:15px;font-weight:600;color:#e5e5e5;">Сегодня</span>
+      <span style="font-size:14px;color:#60a5fa;cursor:pointer;" onclick="openInfoModal('Неделя', 'Просмотр статистики использования приложения за текущую неделю.')">Неделя</span>
+    </div>
+
+    <!-- Screen time hourly chart card -->
+    <div class="card card-padded">
+      <div id="duAppDetailTime" style="font-size:32px;font-weight:700;margin-bottom:4px;">2 мин.</div>
+      <div id="duAppDetailTimeSub" style="font-size:13px;color:#9a9a9a;margin-bottom:18px;">Экранное время приложения</div>
+      <svg id="duAppDetailTimeChart" width="100%" height="145" viewBox="0 0 320 145"></svg>
+    </div>
+
+    <!-- App timer card -->
+    <div class="card">
+      <div class="setting-row" onclick="openSimpleModal('Таймер приложения', ['15 мин.', '30 мин.', '1 час', 'Без лимита'])">
+        <div class="setting-title">Таймер приложения</div>
+      </div>
+    </div>
+
+    <!-- Notifications card -->
+    <div class="card card-padded">
+      <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:16px;">
+        <span id="duAppDetailNotifs" style="font-size:28px;font-weight:700;">1</span>
+        <span id="duAppDetailNotifsLabel" style="font-size:15px;color:#d4d4d4;">уведомление</span>
+      </div>
+      <svg id="duAppDetailNotifChart" width="100%" height="135" viewBox="0 0 320 135"></svg>
+      <div class="setting-row" style="border-top:1px solid #262626;border-bottom:none;margin-top:10px;padding:14px 0 2px;" onclick="showView('notificationsView')">
+        <div class="setting-title">Настройки уведомлений</div>
+      </div>
+    </div>
+
+    <!-- Launches card -->
+    <div class="card card-padded">
+      <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:16px;">
+        <span id="duAppDetailLaunches" style="font-size:28px;font-weight:700;">1</span>
+        <span id="duAppDetailLaunchesLabel" style="font-size:15px;color:#d4d4d4;">запуск</span>
+      </div>
+      <svg id="duAppDetailLaunchChart" width="100%" height="135" viewBox="0 0 320 135"></svg>
+    </div>
+  </div>
+
+  <!-- SCREEN TIME ALL APPS VIEW -->
+  <div id="duAllAppsView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('duPanelView')">‹</button>
+      <h1 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px;">Время использования экрана</h1>
+    </div>
+
+    <div class="card" id="duAllAppsList" style="padding:4px 18px;"></div>
+
+    <!-- Floating Search Bar -->
+    <div class="floating-search-wrap">
+      <div class="floating-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3b3b3" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+        </svg>
+        <input type="text" id="duAllSearchInput" placeholder="Поиск приложений" oninput="filterDuAllApps(this.value)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#e5e5e5">
+          <rect x="9" y="3" width="6" height="11" rx="3"/>
+          <path d="M6 11a6 6 0 0 0 12 0" fill="none" stroke="#e5e5e5" stroke-width="2"/>
+          <line x1="12" y1="17" x2="12" y2="21" stroke="#e5e5e5" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL WELLBEING PANEL VIEW -->
+  <div id="duPanelView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('deviceUsageView')">‹</button>
+      <h1>Панель</h1>
+    </div>
+
+    <!-- Date selector row (dynamic current week) -->
+    <div id="duDateRow" style="display:flex;justify-content:space-between;align-items:center;padding:8px 18px 16px;"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 20px 10px;">
+      <span id="duSelectedDateLabel" style="font-size:15px;font-weight:600;color:#e5e5e5;">Сегодня</span>
+      <span style="font-size:14px;color:#60a5fa;cursor:pointer;" onclick="openInfoModal('Категории', 'Разбивка экранного времени по категориям приложений.')">Показать категории</span>
+    </div>
+
+    <!-- Screen time bar chart card -->
+    <div class="card card-padded">
+      <div id="panelTotalTime" style="font-size:28px;font-weight:700;margin-bottom:2px;">11 мин.</div>
+      <div style="font-size:13px;color:#9a9a9a;margin-bottom:18px;">Общее время за экраном</div>
+
+      <svg id="panelTimeChartSvg" width="100%" height="150" viewBox="0 0 320 150"></svg>
+
+      <div id="panelTimeAppsList" style="margin-top:14px;display:flex;flex-direction:column;gap:8px;"></div>
+
+      <button class="details-btn" style="margin-top:8px;" onclick="openDuAllApps()">Показать все</button>
+    </div>
+
+    <!-- Notifications bar chart card -->
+    <div class="card card-padded">
+      <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:16px;">
+        <span style="font-size:28px;font-weight:700;">28</span>
+        <span style="font-size:15px;color:#d4d4d4;">уведомлений</span>
+      </div>
+
+      <svg width="100%" height="145" viewBox="0 0 320 145">
+        <line x1="12" y1="20" x2="288" y2="20" stroke="#2c2c2e" stroke-width="1"/>
+        <text x="295" y="24" fill="#888" font-size="11">30</text>
+        <line x1="12" y1="70" x2="288" y2="70" stroke="#2c2c2e" stroke-width="1"/>
+        <text x="295" y="74" fill="#888" font-size="11">15</text>
+        <line x1="12" y1="120" x2="288" y2="120" stroke="#3f3f46" stroke-width="1"/>
+
+        <!-- Stacked bar on П (Friday) -->
+        <rect x="186" y="72" width="10" height="48" rx="4" fill="#3b82f6"/>
+        <rect x="186" y="52" width="10" height="22" rx="0" fill="#22d3ee"/>
+        <rect x="186" y="38" width="10" height="14" rx="0" fill="#4ade80"/>
+        <rect x="186" y="25" width="10" height="13" rx="4" fill="#9ca3af"/>
+
+        <text x="36" y="139" text-anchor="middle" fill="#888" font-size="11">П</text>
+        <text x="74" y="139" text-anchor="middle" fill="#888" font-size="11">В</text>
+        <text x="113" y="139" text-anchor="middle" fill="#888" font-size="11">С</text>
+        <text x="152" y="139" text-anchor="middle" fill="#888" font-size="11">Ч</text>
+        <circle cx="191" cy="135" r="9" fill="#e5e5e5"/>
+        <text x="191" y="139" text-anchor="middle" fill="#000" font-size="11" font-weight="700">П</text>
+        <text x="230" y="139" text-anchor="middle" fill="#888" font-size="11">С</text>
+        <text x="268" y="139" text-anchor="middle" fill="#888" font-size="11">В</text>
+      </svg>
+
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:#3b82f6;"></span>Google</span>
+          <span style="font-weight:600;">13</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:#22d3ee;"></span>Geminify</span>
+          <span style="font-weight:600;">6</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:#4ade80;"></span>Яндекс Старт</span>
+          <span style="font-weight:600;">4</span>
+        </div>
+      </div>
+
+      <button class="details-btn" style="margin-top:8px;" onclick="showView('notificationsView')">Показать все</button>
+    </div>
+
+    <!-- Unlocks card -->
+    <div class="card card-padded">
+      <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:16px;">
+        <span style="font-size:28px;font-weight:700;">1</span>
+        <span style="font-size:15px;color:#d4d4d4;">разблокировка</span>
+      </div>
+      <svg width="100%" height="125" viewBox="0 0 320 125">
+        <line x1="12" y1="20" x2="288" y2="20" stroke="#2c2c2e" stroke-width="1"/>
+        <text x="295" y="24" fill="#888" font-size="11">2</text>
+        <line x1="12" y1="62" x2="288" y2="62" stroke="#2c2c2e" stroke-width="1"/>
+        <text x="295" y="66" fill="#888" font-size="11">1</text>
+        <line x1="12" y1="104" x2="288" y2="104" stroke="#3f3f46" stroke-width="1"/>
+        <rect x="186" y="62" width="10" height="42" rx="4" fill="#3b82f6"/>
+        <text x="36" y="121" text-anchor="middle" fill="#888" font-size="11">П</text>
+        <text x="74" y="121" text-anchor="middle" fill="#888" font-size="11">В</text>
+        <text x="113" y="121" text-anchor="middle" fill="#888" font-size="11">С</text>
+        <text x="152" y="121" text-anchor="middle" fill="#888" font-size="11">Ч</text>
+        <circle cx="191" cy="117" r="9" fill="#e5e5e5"/>
+        <text x="191" y="121" text-anchor="middle" fill="#000" font-size="11" font-weight="700">П</text>
+        <text x="230" y="121" text-anchor="middle" fill="#888" font-size="11">С</text>
+        <text x="268" y="121" text-anchor="middle" fill="#888" font-size="11">В</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- DEVICE USAGE (DIGITAL WELLBEING) VIEW -->
+  <div id="deviceUsageView" class="view">
+    <div class="top-nav-title" style="justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+        <h1 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Использование устройства</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:2px;flex-shrink:0;">
+        <button class="icon-btn" style="font-size:18px;" onclick="openDuPanel()">📊</button>
+        <button class="icon-btn" onclick="openSimpleModal('Параметры', ['Установить цель', 'Настройки'])">⋮</button>
+      </div>
+    </div>
+
+    <!-- Faster access card -->
+    <div class="card card-padded" style="text-align:center;padding:24px 20px;">
+      <div style="font-size:24px;font-weight:700;margin-bottom:8px;background:linear-gradient(90deg,#34d399,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Более быстрый доступ</div>
+      <div style="font-size:14px;color:#d4d4d4;line-height:1.4;margin-bottom:18px;">
+        Добавьте значок «Использование устройства» на экран приложений.
+      </div>
+      <button onclick="openInfoModal('Использование устройства', 'Значок «Использование устройства» можно включить в настройках раздела.')" style="width:100%;max-width:260px;background:#b4b4b8;color:#111;border:none;border-radius:999px;padding:12px 24px;font-size:16px;font-weight:600;cursor:pointer;">
+        Настройки
+      </button>
+    </div>
+
+    <!-- Screen time today card -->
+    <div class="card card-padded">
+      <div style="font-size:14px;color:#d4d4d4;margin-bottom:10px;">Экранное время сегодня</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;">
+        <div id="duTotalTime" style="font-size:40px;font-weight:700;line-height:1.05;letter-spacing:-1px;">11 мин.</div>
+        <svg id="duDonutSvg" width="116" height="116" viewBox="0 0 116 116" style="flex-shrink:0;cursor:pointer;" onclick="openDuPanel()"></svg>
+      </div>
+      <div id="duTopAppsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+
+    <!-- App timers card -->
+    <div class="card card-padded">
+      <div style="font-size:17px;font-weight:500;margin-bottom:12px;">Таймеры приложений</div>
+      <div style="font-size:14px;color:#9a9a9a;text-align:center;line-height:1.4;margin-bottom:16px;">
+        Слишком долго пользуетесь устройством?<br>Установите таймер для приложения.
+      </div>
+      <div id="duTimersList" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </div>
+
+    <!-- Usage time goal card -->
+    <div class="card card-padded" style="text-align:center;">
+      <div style="font-size:17px;font-weight:500;text-align:left;margin-bottom:14px;">Время использования устройства</div>
+      <div style="position:relative;width:168px;height:106px;margin:0 auto 16px;">
+        <svg width="168" height="106" viewBox="0 0 168 106">
+          <path d="M 22 92 A 62 62 0 1 1 146 92" fill="none" stroke="#3f3f46" stroke-width="14" stroke-linecap="round"/>
+        </svg>
+        <div id="duGoalText" style="position:absolute;left:0;right:0;bottom:22px;font-size:17px;color:#9a9a9a;font-weight:500;">Не выбрано</div>
+      </div>
+      <button onclick="openSimpleModal('Установить цель', ['30 мин.', '1 час', '2 час', '3 час', 'Не выбрано'])" style="background:#3a3a40;color:#fff;border:none;border-radius:999px;padding:12px 32px;font-size:15px;font-weight:600;cursor:pointer;">
+        Установить цель
+      </button>
+    </div>
+
+    <!-- Comfort / Wellness card -->
+    <div class="card card-padded">
+      <div style="font-size:17px;font-weight:500;margin-bottom:14px;">Поддержание комфорта</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;cursor:pointer;" onclick="openInfoModal('Экранное время (вождение)', 'Отслеживание использования экрана во время движения в автомобиле.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <span style="font-size:20px;">🚗</span>
+          <div>
+            <div style="font-size:16px;">Экранное время (вождение)</div>
+            <div style="font-size:13px;color:#9a9a9a;">0 мин/0 мин</div>
+          </div>
+        </div>
+        <span style="background:#65a30d;color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;">0%</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;cursor:pointer;" onclick="openInfoModal('Экранное время (ходьба)', 'Напоминания о безопасности при использовании смартфона на ходу.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <span style="font-size:20px;">🚶</span>
+          <div>
+            <div style="font-size:16px;">Экранное время (ходьба)</div>
+            <div style="font-size:13px;color:#9a9a9a;">0 мин/0 мин</div>
+          </div>
+        </div>
+        <span style="background:#65a30d;color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;">0%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;padding:10px 0;cursor:pointer;" onclick="openInfoModal('Контроль громкости', 'Отслеживание громкости в наушниках для защиты слуха.')">
+        <span style="font-size:20px;">👂</span>
+        <div>
+          <div style="font-size:16px;">Контроль громкости</div>
+          <div style="font-size:13px;color:#9a9a9a;">Не используется</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Looking for something else -->
+    <div class="card card-padded" style="background:linear-gradient(180deg,#111827 0%,#0f172a 100%);">
+      <div style="font-size:15px;font-weight:600;margin-bottom:14px;color:#e5e7eb;">Ищете что-то другое?</div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px;color:#60a5fa;">
+        <div style="cursor:pointer;" onclick="openInfoModal('Цифровой баланс', 'Управление привычками использования смартфона и ограничениями приложений.')">Цифровой баланс</div>
+        <div style="cursor:pointer;" onclick="showView('modesView')">Режим сна</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC DYNAMIC SUBPAGE VIEW -->
+  <div id="genericSectionView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+      <h1 id="genericSectionTitle">Раздел</h1>
+    </div>
+    <div id="genericSectionBody"></div>
+  </div>
+
+  <!-- LOCK SCREEN AND AOD VIEW -->
+  <div id="lockScreenView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+      <h1>Экран блокировки и AOD</h1>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Блокировка экрана и биометрия', 'Выбраны способы разблокировки: PIN-код, Отпечатки пальцев.')">
+        <div>
+          <div class="setting-title">Блокировка экрана и биометрия</div>
+          <div class="setting-sub">PIN-код, Отпечатки пальцев</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Отложенная блокировка', 'Удерживайте телефон разблокированным в безопасных местах или при подключении к доверенным устройствам.')">
+        <div class="setting-title">Отложенная блокировка</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Параметры защитной блокировки', 'Блокировка сети и безопасности, автоматический сброс к заводским настройкам и отображение функции блокировки.')">
+        <div class="setting-title">Параметры защитной блокировки</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Always On Display', 'Отображение часов, даты и уведомлений на выключенном экране.')">
+        <div class="setting-title">Always On Display</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Now bar', 'Отображение активных событий и управления мультимедиа на экране блокировки.')">
+        <div class="setting-title">Now bar</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Удерживайте для редактирования', 'Нажмите и удерживайте экран блокировки, чтобы изменить часы, обои и виджеты.')">
+        <div class="setting-title">Удерживайте для редактирования</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Часы в режиме роуминга', 'Показывать местное и домашнее время на экране блокировки во время поездок.')">
+        <div class="setting-title">Часы в режиме роуминга</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Контактная информация', 'Добавьте номер телефона или email, которые будут отображаться на экране блокировки.')">
+        <div class="setting-title">Контактная информация</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Показывать эффект перехода', 'Плавная анимация перехода между Always On Display и экраном блокировки.')">
+        <div class="setting-title">Показывать эффект перехода</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Об экране блокировки', 'Сведения о текущей версии компонента экрана блокировки.')">
+        <div class="setting-title">Об экране блокировки</div>
+      </div>
+    </div>
+
+    <div class="card card-padded" style="background:linear-gradient(180deg,#111827 0%,#0f172a 100%);">
+      <div style="font-size:15px;font-weight:600;margin-bottom:14px;color:#e5e7eb;">Ищете что-то другое?</div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px;color:#60a5fa;">
+        <div style="cursor:pointer;" onclick="openInfoModal('Изменить экран блокировки', 'Настройка стиля часов, ярлыков и уведомлений на экране блокировки.')">Изменить экран блокировки</div>
+        <div style="cursor:pointer;" onclick="showView('notificationsView')">Экран блокировки</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Распознавание лица', 'Настройка разблокировки экрана с помощью камеры.')">Распознавание лица</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Отпечатки пальцев', 'Управление добавленными отпечатками пальцев.')">Отпечатки пальцев</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Показывать только оповещения', 'Показывать уведомления на экране блокировки только в виде значков.')">Показывать только оповещения</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISPLAY VIEW -->
+  <div id="displayView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+      <h1>Дисплей</h1>
+    </div>
+
+    <!-- Theme Selector Card -->
+    <div class="card card-padded" style="padding:20px 18px 10px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:center;margin-bottom:14px;">
+        <div onclick="setDisplayTheme('light')" style="cursor:pointer;">
+          <div style="width:94px;height:152px;margin:0 auto 10px;border-radius:14px;background:#f5f5f7;border:2px solid #d4d4d8;padding:10px 8px;display:flex;flex-direction:column;gap:6px;">
+            <div style="height:10px;border-radius:999px;background:#e4e4e7;display:flex;justify-content:flex-end;align-items:center;padding:0 3px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:#a1a1aa;"></div>
+            </div>
+            <div style="flex:1;border-radius:8px;background:#fff;padding:4px;display:flex;flex-direction:column;gap:4px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:#3b82f6;"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:#2563eb;"></div>
+            </div>
+            <div style="flex:1.4;border-radius:8px;background:#fff;padding:4px;display:flex;flex-direction:column;gap:4px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:#38bdf8;"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:#8b5cf6;"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:#7c3aed;"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:#f97316;"></div>
+            </div>
+            <div style="flex:0.8;border-radius:8px;background:#fff;padding:4px;display:flex;flex-direction:column;gap:4px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:#84cc16;"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:#22c55e;"></div>
+            </div>
+          </div>
+          <div id="themeLightLabel" style="font-size:15px;font-weight:500;margin-bottom:8px;color:#d4d4d4;">Светлый</div>
+          <div id="themeLightRadio" style="width:18px;height:18px;border-radius:50%;border:2px solid #71717a;margin:0 auto;"></div>
+        </div>
+        <div onclick="setDisplayTheme('dark')" style="cursor:pointer;">
+          <div style="width:94px;height:152px;margin:0 auto 10px;border-radius:14px;background:#262930;border:2px solid #3f3f46;padding:10px 8px;display:flex;flex-direction:column;gap:6px;">
+            <div style="height:10px;border-radius:999px;background:#3f3f46;display:flex;justify-content:flex-end;align-items:center;padding:0 3px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:#d4d4d8;"></div>
+            </div>
+            <div style="flex:1;border-radius:8px;background:#32353d;padding:4px;display:flex;flex-direction:column;gap:4px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:#3b82f6;"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:#2563eb;"></div>
+            </div>
+            <div style="flex:1.4;border-radius:8px;background:#32353d;padding:4px;display:flex;flex-direction:column;gap:4px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:#38bdf8;"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:#8b5cf6;"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:#7c3aed;"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:#f97316;"></div>
+            </div>
+            <div style="flex:0.8;border-radius:8px;background:#32353d;padding:4px;display:flex;flex-direction:column;gap:4px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:#84cc16;"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:#22c55e;"></div>
+            </div>
+          </div>
+          <div id="themeDarkLabel" style="font-size:15px;font-weight:600;margin-bottom:8px;color:#60a5fa;">Темный</div>
+          <div id="themeDarkRadio" style="width:18px;height:18px;border-radius:50%;border:2px solid #3b82f6;margin:0 auto;display:flex;align-items:center;justify-content:center;">
+            <div style="width:9px;height:9px;border-radius:50%;background:#3b82f6;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="setting-row" style="border-top:1px solid #262626;border-bottom:none;padding:14px 2px 6px;" onclick="openInfoModal('Расписание режима затемнения', 'Включайте тёмный режим автоматически от заката до рассвета или по собственному расписанию.')">
+        <div class="setting-title">Расписание режима затемнения</div>
+      </div>
+    </div>
+
+    <!-- Brightness Card -->
+    <div class="card">
+      <div style="padding:14px 0 8px;border-bottom:1px solid #262626;">
+        <div class="setting-title" style="margin-bottom:12px;">Яркость</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:19px;color:#d4d4d4;">☼</span>
+          <input type="range" min="1" max="100" value="22" style="flex:1;accent-color:#3b82f6;">
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Адаптивная яркость', 'Автоматическая настройка яркости экрана в зависимости от освещения.')">
+        <div class="setting-title">Адаптивная яркость</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Motion & Eye Comfort Card -->
+    <div class="card">
+      <div class="setting-row" onclick="openSimpleModal('Плавность движений', ['Адаптивная (до 120 Гц)', 'Стандартная (60 Гц)'])">
+        <div>
+          <div class="setting-title">Плавность движений</div>
+          <div class="setting-sub">Адаптивная</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Комфорт для глаз', 'Снижает уровень синего света для более комфортного чтения.')">
+        <div class="setting-title">Комфорт для глаз</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openSimpleModal('Режим экрана', ['Насыщенные цвета', 'Естественные цвета'])">
+        <div>
+          <div class="setting-title">Режим экрана</div>
+          <div class="setting-sub">Естественные цвета</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Adaptive Color Tone Card -->
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Адаптивный цветовой тон', 'Настройка цветов и баланса белого на основе условий освещения.')">
+        <div class="setting-title">Адаптивный цветовой тон</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#9a9a9a;line-height:1.4;padding:0 22px 14px;margin-top:-6px;">
+      Настройка цветов и баланса белого на основе условий освещения.
+    </div>
+
+    <!-- Font & Zoom Card -->
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Размер и стиль шрифта', 'Настройка гарнитуры, жирности и размера текста на устройстве.')">
+        <div class="setting-title">Размер и стиль шрифта</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Масштабирование экрана', 'Увеличение или уменьшение элементов интерфейса на экране.')">
+        <div class="setting-title">Масштабирование экрана</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Вырез камеры', 'Выбор режима отображения области вокруг фронтальной камеры для каждого приложения.')">
+        <div class="setting-title">Вырез камеры</div>
+      </div>
+    </div>
+
+    <!-- Screen Timeout Card -->
+    <div class="card">
+      <div class="setting-row" onclick="openSimpleModal('Тайм-аут экрана', ['15 секунд', '30 секунд', '1 минута', '2 минуты', '5 минут', '10 минут'])">
+        <div>
+          <div class="setting-title">Тайм-аут экрана</div>
+          <div class="setting-sub">10 минут</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Easy Mode / Edge / Nav Bar Card -->
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Простой режим', 'Упрощённый вид главного экрана с крупными значками и текстом.')">
+        <div class="setting-title">Простой режим</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Панели Edge', 'Быстрый доступ к любимым приложениям и инструментам с края экрана.')">
+        <div class="setting-title">Панели Edge</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openSimpleModal('Навигационная панель', ['Кнопки', 'Жесты проведения'])">
+        <div class="setting-title">Навигационная панель</div>
+      </div>
+    </div>
+
+    <!-- Accidental Touch Card -->
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Защита от случайного касания', 'Блокировка касаний в затемнённых местах, например в кармане или сумке.')">
+        <div class="setting-title">Защита от случайного касания</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#9a9a9a;line-height:1.4;padding:0 22px 14px;margin-top:-6px;">
+      Блокировка касаний в затемненных местах, например в кармане или сумке.
+    </div>
+
+    <!-- Touch Sensitivity Card -->
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Повысить чувствительность', 'Увеличение чувствительности экрана при использовании защитной плёнки или стекла.')">
+        <div class="setting-title">Повысить чувствительность</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Charging Info & Screen Saver Card -->
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Информация о зарядке', 'Показывать уровень заряда и оставшееся время зарядки при выключенном экране.')">
+        <div class="setting-title">Информация о зарядке</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openSimpleModal('Заставка', ['Нет', 'Цвета', 'Фоторамка', 'Фототаблица'])">
+        <div class="setting-title">Заставка</div>
+      </div>
+    </div>
+
+    <!-- Looking for something else -->
+    <div class="card card-padded" style="background:linear-gradient(180deg,#111827 0%,#0f172a 100%);">
+      <div style="font-size:15px;font-weight:600;margin-bottom:14px;color:#e5e7eb;">Ищете что-то другое?</div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px;color:#60a5fa;">
+        <div style="cursor:pointer;" onclick="openInfoModal('Боковая кнопка', 'Настройка двойного нажатия и длительного удержания боковой кнопки.')">Боковая кнопка</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Язык', 'Выбор основного языка системы и приложений.')">Язык</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Улучшение отображения', 'Параметры контрастности, инверсии цветов и масштаба.')">Улучшение отображения</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Always On Display', 'Отображение часов, даты и уведомлений на выключенном экране.')">Always On Display</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS VIEW -->
+  <div id="notificationsView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+      <h1>Уведомления</h1>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Уведомления приложений', 'Управляйте настройками уведомлений для каждого приложения.')">
+        <div class="setting-title">Уведомления приложений</div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#9a9a9a;line-height:1.4;padding:0 22px 14px;margin-top:-6px;">
+      Управляйте настройками уведомлений для каждого приложения.
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Стиль всплывающего уведомления', 'Изменение внешнего вида всплывающих окон уведомлений: краткий или подробный.')">
+        <div class="setting-title">Стиль всплывающего уведомления</div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#9a9a9a;line-height:1.4;padding:0 22px 14px;margin-top:-6px;">
+      Изменение внешнего вида всплывающих окон уведомлений.
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Скрытие при блокировке', 'Выберите, следует ли скрывать содержимое уведомлений, когда телефон заблокирован.')">
+        <div class="setting-title">Скрытие при блокировке</div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#9a9a9a;line-height:1.4;padding:0 22px 14px;margin-top:-6px;">
+      Выберите, следует ли скрывать содержимое уведомлений, когда телефон заблокирован.
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Сортировка/фильтрация уведомл.', 'Настройка приоритета, сортировки и фильтрации входящих уведомлений.')">
+        <div class="setting-title">Сортировка/фильтрация уведомл.</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Упорядочивание уведомлений', 'Автоматическая группировка и упорядочивание уведомлений по категориям.')">
+        <div class="setting-title">Упорядочивание уведомлений</div>
+      </div>
+    </div>
+
+    <div class="section-caption">Внешний вид</div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Строка состояния', 'Настройка отображения значков уведомлений и процента заряда аккумулятора.')">
+        <div class="setting-title">Строка состояния</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Экран блокировки', 'Стиль и прозрачность карточек уведомлений на экране блокировки.')">
+        <div class="setting-title">Экран блокировки</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Не беспокоить', 'Отключает все вызовы и оповещения, кроме выбранных исключений.')">
+        <div class="setting-title">Не беспокоить</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Дополнительные параметры', 'Журнал уведомлений, напоминания и кнопки действий.')">
+        <div class="setting-title">Дополнительные параметры</div>
+      </div>
+    </div>
+
+    <div class="card card-padded" style="background:linear-gradient(180deg,#111827 0%,#0f172a 100%);">
+      <div style="font-size:15px;font-weight:600;margin-bottom:14px;color:#e5e7eb;">Ищете что-то другое?</div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px;color:#60a5fa;">
+        <div style="cursor:pointer;" onclick="showView('soundsView')">Звук уведомления</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Уведомление с помощью вспышки', 'Мигание вспышки камеры или подсветки экрана при получении уведомлений.')">Уведомление с помощью вспышки</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUNDS AND VIBRATION VIEW -->
+  <div id="soundsView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+      <h1>Звуки и вибрация</h1>
+    </div>
+
+    <div class="card card-padded" style="padding:18px 10px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;align-items:center;">
+        <div onclick="setSoundMode('sound')" id="modeSoundBtn" style="cursor:pointer;padding:6px 4px;">
+          <div style="font-size:22px;margin-bottom:6px;">🔊</div>
+          <div style="font-size:14px;font-weight:500;margin-bottom:10px;" id="modeSoundLabel">Звук</div>
+          <div id="modeSoundRadio" style="width:18px;height:18px;border-radius:50%;border:2px solid #71717a;margin:0 auto;"></div>
+        </div>
+        <div onclick="setSoundMode('vibrate')" id="modeVibrateBtn" style="cursor:pointer;padding:6px 4px;border-left:1px solid #262626;border-right:1px solid #262626;">
+          <div style="font-size:22px;margin-bottom:6px;">📳</div>
+          <div style="font-size:14px;font-weight:600;color:#60a5fa;margin-bottom:10px;" id="modeVibrateLabel">Вибрация</div>
+          <div id="modeVibrateRadio" style="width:18px;height:18px;border-radius:50%;border:2px solid #3b82f6;margin:0 auto;display:flex;align-items:center;justify-content:center;">
+            <div style="width:9px;height:9px;border-radius:50%;background:#3b82f6;"></div>
+          </div>
+        </div>
+        <div onclick="setSoundMode('mute')" id="modeMuteBtn" style="cursor:pointer;padding:6px 4px;">
+          <div style="font-size:22px;margin-bottom:6px;">🔇</div>
+          <div style="font-size:14px;font-weight:500;margin-bottom:10px;" id="modeMuteLabel">Без звука</div>
+          <div id="modeMuteRadio" style="width:18px;height:18px;border-radius:50%;border:2px solid #71717a;margin:0 auto;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Мелодия звонка', 'Выбрана мелодия: Фирменный звук Galaxy / Galaxy Bells.')">
+        <div>
+          <div class="setting-title">Мелодия звонка</div>
+          <div class="setting-sub">Фирменный звук Galaxy / Galaxy Bells</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Звук уведомления', 'Выбран звук: Galaxy / Signal.')">
+        <div>
+          <div class="setting-title">Звук уведомления</div>
+          <div class="setting-sub">Galaxy / Signal</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Системный звук', 'Тема системных звуков: Galaxy.')">
+        <div class="setting-title">Системный звук</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Громкость', 'Регулировка громкости рингтона, мультимедиа, уведомлений и системы.')">
+        <div class="setting-title">Громкость</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Вибрация при вызове', 'Выбран рисунок вибрации: Basic call.')">
+        <div>
+          <div class="setting-title">Вибрация при вызове</div>
+          <div class="setting-sub">Basic call</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Вибрация уведомлений', 'Выбран рисунок вибрации: Ticktock.')">
+        <div>
+          <div class="setting-title">Вибрация уведомлений</div>
+          <div class="setting-sub">Ticktock</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Системная вибрация', 'Вибрация при касании экрана, наборе номера и зарядке.')">
+        <div class="setting-title">Системная вибрация</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Интенсивность вибрации', 'Настройка силы вибрации для вызовов, уведомлений и системных действий.')">
+        <div class="setting-title">Интенсивность вибрации</div>
+      </div>
+    </div>
+
+    <div class="section-caption">Дополнительные</div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Качество звука и эффекты', 'Dolby Atmos, эквалайзер и масштабирование UHQ.')">
+        <div class="setting-title">Качество звука и эффекты</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Раздельный вывод звука', 'Воспроизведение звука выбранного приложения на отдельном аудиоустройстве.')">
+        <div class="setting-title">Раздельный вывод звука</div>
+      </div>
+    </div>
+
+    <div class="card card-padded" style="background:linear-gradient(180deg,#111827 0%,#0f172a 100%);">
+      <div style="font-size:15px;font-weight:600;margin-bottom:14px;color:#e5e7eb;">Ищете что-то другое?</div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px;color:#60a5fa;">
+        <div style="cursor:pointer;" onclick="openInfoModal('Оповещение при взятии телефона', 'Вибрация при взятии телефона в руку, если есть пропущенные вызовы или сообщения.')">Оповещение при взятии телефона</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Не беспокоить', 'Отключает все вызовы и оповещения, кроме выбранных исключений.')">Не беспокоить</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Повышение слышимости', 'Настройки баланса звука, моно-аудио и поддержки слуховых аппаратов.')">Повышение слышимости</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODES AND ROUTINES VIEW -->
+  <div id="modesView" class="view">
+    <div class="top-nav-title" style="justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+        <h1 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;">Режимы и сценарии</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;">
+        <button class="icon-btn" style="font-size:19px;" onclick="openInfoModal('Поиск', 'Поиск по режимам, сценариям и шаблонам.')">⌕</button>
+        <button class="icon-btn" onclick="openSimpleModal('Параметры', ['Настройки', 'Сведения о приложении'])">⋮</button>
+      </div>
+    </div>
+
+    <div style="font-size:15px;color:#d4d4d4;line-height:1.45;padding:6px 20px 18px;">
+      Устанавливайте режим на основе выполняемых действий или вашего местоположения. Настройки телефона будут изменяться исходя из ваших действий или окружения.
+    </div>
+
+    <div class="card" style="padding:14px 20px;cursor:pointer;" onclick="openInfoModal('Сон', 'Автоматическое включение режима «Не беспокоить», оттенков серого и затемнения экрана во время сна.')">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="item-icon" style="background:rgba(99,102,241,0.18);color:#818cf8;margin-right:0;width:36px;height:36px;font-size:17px;">🌙</div>
+        <div class="item-label" style="font-size:18px;font-weight:500;">Сон</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 20px;cursor:pointer;" onclick="openInfoModal('Театр', 'Отключает звук и уменьшает яркость экрана на время просмотра.')">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="item-icon" style="background:rgba(239,68,68,0.16);color:#f87171;margin-right:0;width:36px;height:36px;font-size:17px;">🎬</div>
+        <div>
+          <div class="item-label" style="font-size:18px;font-weight:500;">Театр</div>
+          <div class="item-sub">Не задано</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 20px;cursor:pointer;" onclick="openInfoModal('За рулем', 'Включает чтение уведомлений вслух и автоматическое подключение Bluetooth в автомобиле.')">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="item-icon" style="background:rgba(59,130,246,0.16);color:#60a5fa;margin-right:0;width:36px;height:36px;font-size:17px;">🚗</div>
+        <div>
+          <div class="item-label" style="font-size:18px;font-weight:500;">За рулем</div>
+          <div class="item-sub">Не задано</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 20px;cursor:pointer;" onclick="openInfoModal('Упражнение', 'Запускает музыку и ограничивает отвлекающие уведомления на время тренировки.')">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="item-icon" style="background:rgba(34,197,94,0.16);color:#4ade80;margin-right:0;width:36px;height:36px;font-size:17px;">🏃</div>
+        <div>
+          <div class="item-label" style="font-size:18px;font-weight:500;">Упражнение</div>
+          <div class="item-sub">Не задано</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 20px;cursor:pointer;" onclick="openInfoModal('Отдых', 'Приглушает уведомления и включает комфортную цветовую температуру экрана.')">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="item-icon" style="background:rgba(234,179,8,0.16);color:#facc15;margin-right:0;width:36px;height:36px;font-size:17px;">🍂</div>
+        <div>
+          <div class="item-label" style="font-size:18px;font-weight:500;">Отдых</div>
+          <div class="item-sub">Не задано</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 20px;cursor:pointer;" onclick="openInfoModal('Работа', 'Отключает отвлекающие приложения и включает рабочий профиль звука.')">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="item-icon" style="background:rgba(244,63,94,0.16);color:#fb7185;margin-right:0;width:36px;height:36px;font-size:17px;">🏢</div>
+        <div>
+          <div class="item-label" style="font-size:18px;font-weight:500;">Работа</div>
+          <div class="item-sub">Не задано</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 20px;cursor:pointer;" onclick="openInfoModal('Игра', 'Оптимизирует производительность, звук и блокирует случайные уведомления во время игр.')">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="item-icon" style="background:rgba(168,85,247,0.18);color:#c084fc;margin-right:0;width:36px;height:36px;font-size:17px;">🎮</div>
+        <div>
+          <div class="item-label" style="font-size:18px;font-weight:500;">Игра</div>
+          <div class="item-sub">Не задано</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 20px;cursor:pointer;" onclick="openInfoModal('Добавление режима', 'Создайте собственный режим с нужными условиями включения и действиями.')">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="item-icon" style="background:transparent;color:#9a9a9a;margin-right:0;width:36px;height:36px;font-size:24px;font-weight:300;">+</div>
+        <div class="item-label" style="font-size:18px;font-weight:500;">Добавление режима</div>
+      </div>
+    </div>
+
+    <div style="height:28px;"></div>
+
+    <!-- Bottom Navigation Pill -->
+    <div style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(38,38,42,0.94);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:6px 8px;display:flex;gap:4px;z-index:80;box-shadow:0 8px 28px rgba(0,0,0,0.55);">
+      <button onclick="openInfoModal('Режимы', 'Вы находитесь во вкладке «Режимы».')" style="background:#3a3a40;color:#fff;border:none;border-radius:999px;padding:8px 18px;font-size:12px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;">
+        <span style="font-size:14px;">◔</span><span>Режимы</span>
+      </button>
+      <button onclick="openInfoModal('Сценарии', 'Автоматические сценарии «Если → То» для вашего устройства.')" style="background:transparent;color:#d4d4d4;border:none;border-radius:999px;padding:8px 18px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;">
+        <span style="font-size:14px;">✔</span><span>Сценарии</span>
+      </button>
+      <button onclick="openInfoModal('Шаблоны', 'Готовые шаблоны автоматизаций для дома, работы и поездок.')" style="background:transparent;color:#d4d4d4;border:none;border-radius:999px;padding:8px 18px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;">
+        <span style="font-size:14px;">🧭</span><span>Шаблоны</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- GALAXY AI VIEW -->
+  <div id="galaxyAiView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+      <div>
+        <h1 style="line-height:1.15;">Galaxy AI</h1>
+        <div style="font-size:13px;color:#9a9a9a;font-weight:400;">AI-функции</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="settings-item" onclick="openInfoModal('Ассистент по вызовам', 'Перевод звонков в реальном времени и текстовая расшифровка разговоров.')">
+        <div class="item-icon" style="background:#16a34a;">📞</div>
+        <div class="item-label">Ассистент по вызовам</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Ассистент по письму', 'Проверка орфографии, изменение стиля текста и перевод сообщений.')">
+        <div class="item-icon" style="background:#2563eb;">⌨</div>
+        <div class="item-label">Ассистент по письму</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Переводчик', 'Перевод живой речи в реальном времени с отображением на экране.')">
+        <div class="item-icon" style="background:#0ea5e9;font-size:11px;font-weight:700;">A</div>
+        <div class="item-label">Переводчик</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="settings-item" onclick="openInfoModal('Ассистент по заметкам', 'Автоматическое форматирование, сводки и перевод заметок в Samsung Notes.')">
+        <div class="item-icon" style="background:#ef4444;">📄</div>
+        <div class="item-label">Ассистент по заметкам</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Ассистент по расшифровке', 'Преобразование голосовых записей в текст и создание кратких сводок.')">
+        <div class="item-icon" style="background:#dc2626;">🎙</div>
+        <div class="item-label">Ассистент по расшифровке</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Ассистент по просмотру', 'Краткий пересказ и перевод веб-страниц в Samsung Internet.')">
+        <div class="item-icon" style="background:#6366f1;">🌐</div>
+        <div class="item-label">Ассистент по просмотру</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="settings-item" onclick="openInfoModal('Ассистент по фотографиям', 'Генеративное редактирование, удаление объектов и улучшение снимков.')">
+        <div class="item-icon" style="background:linear-gradient(135deg,#ec4899,#f97316);">✦</div>
+        <div class="item-label">Ассистент по фотографиям</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Креативная студия', 'Создание стилизованных изображений и эскизов с помощью ИИ.')">
+        <div class="item-icon" style="background:#3b82f6;">🎨</div>
+        <div class="item-label">Креативная студия</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Автоцентр.', 'Автоматическое кадрирование и отслеживание объектов на видео.')">
+        <div class="item-icon" style="background:#f43f5e;">◎</div>
+        <div class="item-label">Автоцентр.</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Удаление шумов', 'Очистка аудио в видеороликах от ветра и фоновых шумов.')">
+        <div class="item-icon" style="background:#e11d48;">ılı</div>
+        <div class="item-label">Удаление шумов</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Обои с погодой', 'Динамические эффекты погоды на ваших обоях в реальном времени.')">
+        <div class="item-icon" style="background:linear-gradient(135deg,#6366f1,#f43f5e);">🖼</div>
+        <div class="item-label">Обои с погодой</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="settings-item" onclick="openInfoModal('Мой день', 'Персонализированная сводка событий, погоды и напоминаний на день.')">
+        <div class="item-icon" style="background:linear-gradient(135deg,#3b82f6,#7c3aed);">☀</div>
+        <div class="item-label">Мой день</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('AI-подсказки', 'Умные рекомендации действий на основе вашего контекста.')">
+        <div class="item-icon" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);">●</div>
+        <div class="item-label">AI-подсказки</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Упорядочивание уведомлений', 'Автоматическая группировка и приоритезация уведомлений.')">
+        <div class="item-icon" style="background:#f97316;">🔔</div>
+        <div class="item-label">Упорядочивание уведомлений</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Ассистент по поддержанию здоровья', 'Персональные рекомендации по сну, активности и восстановлению.')">
+        <div class="item-icon" style="background:#10b981;">❤</div>
+        <div class="item-label">Ассистент по поддержанию здоровья</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Обработка только на устройстве', 'Запрещает отправку данных на серверы для функций Galaxy AI.')">
+        <div class="setting-title">Обработка только на устройстве</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#9a9a9a;line-height:1.45;padding:0 22px 16px;">
+      Для обеспечения дополнительной конфиденциальности вы можете запретить сбор и обработку данных для функций с интеллектуальными инструментами Galaxy AI. Онлайн-обработка обеспечивает более точные результаты и необходима для некоторых функций с интеллектуальными инструментами.
+    </div>
+
+    <div class="card">
+      <div class="settings-item" onclick="openInfoModal('О AI функциях', 'Сведения о доступных функциях Galaxy AI и поддерживаемых языках.')">
+        <div class="item-label">О AI функциях</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Условия использования', 'Пользовательское соглашение и политика конфиденциальности Galaxy AI.')">
+        <div class="item-label">Условия использования</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONNECTED DEVICES VIEW -->
+  <div id="connectedDevicesView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+      <h1>Подключенные устройства</h1>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Быстрая отправка', 'Мгновенная передача файлов на устройства поблизости.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#3b82f6;margin-right:0;font-size:18px;">⇄</div>
+          <div class="setting-title">Быстрая отправка</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Music Share', 'Позволяет друзьям подключаться к вашей Bluetooth-колонке через ваш телефон.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#60a5fa;margin-right:0;font-size:18px;">♫</div>
+          <div class="setting-title">Music Share</div>
+        </div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Аудиотрансляция', 'Трансляция аудио на совместимые устройства с поддержкой Auracast.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#a855f7;margin-right:0;font-size:18px;">📡</div>
+          <div class="setting-title">Аудиотрансляция</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Автопереключение наушников', 'Автоматическое переключение Galaxy Buds между вашими устройствами Samsung.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#60a5fa;margin-right:0;font-size:18px;">🎧</div>
+          <div class="setting-title">Автопереключение наушников</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Вызовы и SMS на других устройствах', 'Совершайте и принимайте звонки и SMS с планшета или других устройств Galaxy.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#22c55e;margin-right:0;font-size:18px;">📞</div>
+          <div class="setting-title">Вызовы и SMS на других устройствах</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Продолжение на др. устройствах', 'Продолжайте работу в приложениях на других устройствах с тем же Samsung account.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#4ade80;margin-right:0;font-size:18px;">⊞</div>
+          <div class="setting-title">Продолжение на др. устройствах</div>
+        </div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Совместный доступ к камере', 'Используйте камеру телефона как веб-камеру для планшета Galaxy Tab.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#ef4444;margin-right:0;font-size:18px;">📷</div>
+          <div class="setting-title">Совместный доступ к камере</div>
+        </div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Совместный доступ к хранилищу', 'Доступ к файлам на телефоне с других ваших устройств Samsung.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#eab308;margin-right:0;font-size:18px;">📁</div>
+          <div class="setting-title">Совместный доступ к хранилищу</div>
+        </div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Связь с Windows', 'Синхронизация уведомлений, фото и звонков с ПК под управлением Windows.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#3b82f6;margin-right:0;font-size:18px;">💻</div>
+          <div class="setting-title">Связь с Windows</div>
+        </div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Несколько устройств', 'Управление планшетом или ПК с помощью одной клавиатуры и мыши.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#60a5fa;margin-right:0;font-size:18px;">◫</div>
+          <div class="setting-title">Несколько устройств</div>
+        </div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Samsung DeX', 'Режим рабочего стола при подключении к монитору или телевизору.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#f59e0b;margin-right:0;font-size:11px;font-weight:800;">DeX</div>
+          <div class="setting-title">Samsung DeX</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Smart View', 'Дублирование экрана смартфона на телевизор или монитор.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#38bdf8;margin-right:0;font-size:18px;">▶</div>
+          <div class="setting-title">Smart View</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Galaxy Wearable', 'Управление часами Watch7 и наушниками Galaxy Buds.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#3b82f6;margin-right:0;font-size:10px;font-weight:700;">Wear</div>
+          <div class="setting-title">Galaxy Wearable</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('SmartThings', 'Управление устройствами умного дома.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#38bdf8;margin-right:0;font-size:18px;">❋</div>
+          <div class="setting-title">SmartThings</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Отчет о вождении', 'Статистика и аналитика ваших поездок.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#60a5fa;margin-right:0;font-size:18px;">🚗</div>
+          <div class="setting-title">Отчет о вождении</div>
+        </div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Android Auto', 'Подключение смартфона к дисплею автомобиля.')">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="item-icon" style="background:transparent;color:#818cf8;margin-right:0;font-size:18px;">▲</div>
+          <div class="setting-title">Android Auto</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-padded" style="background:linear-gradient(180deg,#111827 0%,#0f172a 100%);">
+      <div style="font-size:15px;font-weight:600;margin-bottom:14px;color:#e5e7eb;">Ищете что-то другое?</div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px;color:#60a5fa;">
+        <div style="cursor:pointer;" onclick="showView('connectionsView')">Bluetooth</div>
+        <div style="cursor:pointer;" onclick="showView('connectionsView')">Мобильная точка доступа и модем</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONNECTIONS VIEW -->
+  <div id="connectionsView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+      <h1>Подключения</h1>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Wi-Fi', 'Управление подключением к беспроводным сетям Wi-Fi.')">
+        <div class="setting-title">Wi-Fi</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Вызовы по Wi-Fi', 'Совершение и приём вызовов через сеть Wi-Fi при слабом сигнале сотовой связи.')">
+        <div class="setting-title">Вызовы по Wi-Fi</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Bluetooth', 'Подключённые устройства:<br>Watch7 пользователя Данил')">
+        <div>
+          <div class="setting-title">Bluetooth</div>
+          <div class="setting-sub">Watch7 пользователя Данил</div>
+        </div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('NFC и бесконтактные платежи', 'Использование NFC для бесконтактной оплаты и передачи данных.')">
+        <div class="setting-title">NFC и бесконтактные платежи</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Авиарежим', 'Отключает все беспроводные соединения устройства.')">
+        <div class="setting-title">Авиарежим</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Диспетчер SIM-карт', 'Управление активными SIM-картами и eSIM.')">
+        <div class="setting-title">Диспетчер SIM-карт</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Мобильные сети', 'Режим сети: 4G/LTE, роуминг данных и точки доступа APN.')">
+        <div class="setting-title">Мобильные сети</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Использование данных', 'Статистика потребления мобильного трафика и Wi-Fi.')">
+        <div class="setting-title">Использование данных</div>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Мобильная точка доступа и модем', 'Раздача интернета по Wi-Fi, Bluetooth или USB.')">
+        <div class="setting-title">Мобильная точка доступа и модем</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Другие настройки', 'Поиск устройств поблизости, печать, VPN и частный DNS.')">
+        <div class="setting-title">Другие настройки</div>
+      </div>
+    </div>
+
+    <div class="card card-padded" style="background:linear-gradient(180deg,#111827 0%,#0f172a 100%);">
+      <div style="font-size:15px;font-weight:600;margin-bottom:14px;color:#e5e7eb;">Ищете что-то другое?</div>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:15px;color:#60a5fa;">
+        <div style="cursor:pointer;" onclick="openInfoModal('Samsung Cloud', 'Резервное копирование и синхронизация данных.')">Samsung Cloud</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Защищенный Wi-Fi', 'Шифрование трафика в общедоступных сетях Wi-Fi.')">Защищенный Wi-Fi</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Связь с Windows', 'Синхронизация уведомлений, фото и звонков с ПК.')">Связь с Windows</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Android Auto', 'Подключение смартфона к дисплею автомобиля.')">Android Auto</div>
+        <div style="cursor:pointer;" onclick="openInfoModal('Быстрая отправка', 'Мгновенная передача файлов на устройства поблизости.')">Быстрая отправка</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARRANTY & SUPPORT VIEW -->
+  <div id="warrantyView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+      <h1>Гарантия и обслуживание</h1>
+    </div>
+
+    <div class="device-hero">
+      <div class="device-illustration">
+        <svg width="136" height="116" viewBox="0 0 136 116">
+          <defs>
+            <linearGradient id="s25Back" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b5bdb"/>
+              <stop offset="100%" stop-color="#1c2a5e"/>
+            </linearGradient>
+            <linearGradient id="s25Screen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#dbe4ff"/>
+              <stop offset="50%" stop-color="#a5b4fc"/>
+              <stop offset="100%" stop-color="#e0e7ff"/>
+            </linearGradient>
+          </defs>
+          <!-- Back panel -->
+          <rect x="14" y="6" width="52" height="104" rx="8" fill="url(#s25Back)" stroke="#4c6ef5" stroke-width="1"/>
+          <circle cx="26" cy="20" r="5" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
+          <circle cx="26" cy="34" r="5" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
+          <circle cx="26" cy="48" r="5" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
+          <circle cx="38" cy="27" r="2" fill="#f8fafc"/>
+          <!-- Front screen -->
+          <rect x="64" y="6" width="56" height="104" rx="8" fill="url(#s25Screen)" stroke="#334155" stroke-width="3"/>
+          <circle cx="92" cy="14" r="1.8" fill="#0f172a"/>
+          <path d="M84 36 C100 36, 106 50, 92 60 C78 70, 82 86, 100 84" fill="none" stroke="#818cf8" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+        </svg>
+      </div>
+      <div class="device-name">S25 пользователя Данил</div>
+      <button class="pill-btn" onclick="openInfoModal('S25 пользователя Данил', 'Модель: Galaxy S25<br>Статус гарантии: Активна<br>Регистрация: Подтверждена в Samsung account.')">Подробнее</button>
+    </div>
+
+    <div class="section-caption">Устранение проблем</div>
+    <div class="card">
+      <div class="settings-item" onclick="openInfoModal('Диагностика', 'Запущена проверка основных систем устройства: аккумулятор, датчики, сеть и экран. Критических проблем не обнаружено.')">
+        <div class="item-icon" style="background:#0284c7;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
+            <circle cx="11" cy="11" r="6"/><line x1="20" y1="20" x2="15.5" y2="15.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="item-label">Диагностика</div>
+          <div class="item-sub">Проведите проверки для определения проблем.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-caption">Поддержка</div>
+    <div class="card">
+      <div class="settings-item" onclick="openInfoModal('Запрос ремонта', 'Оформление заявки на гарантийное или сервисное обслуживание в ближайшем сервисном центре Samsung.')">
+        <div class="item-icon" style="background:#f97316;">🔧</div>
+        <div class="item-label">Запрос ремонта</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Удаленное управление', 'Подключение к специалисту службы поддержки Samsung для удалённой диагностики устройства.')">
+        <div class="item-icon" style="background:#8b5cf6;">🎧</div>
+        <div class="item-label">Удаленное управление</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMSUNG ACCOUNT VIEW -->
+  <div id="accountView" class="view">
+    <div class="top-action-bar">
+      <button class="icon-btn" onclick="showView('settingsHomeView')">‹</button>
+      <button class="icon-btn" onclick="openSimpleModal('Параметры аккаунта', ['Справка', 'О приложении Samsung account'])">⋮</button>
+    </div>
+
+    <div class="account-header">
+      <div class="account-title">Данил Симанович</div>
+      <div class="account-avatar-sm">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="settings-item" onclick="openInfoModal('Информация профиля', 'Идентификатор учетной записи, места и личные данные аккаунта Данил Симанович.')">
+        <div class="item-icon" style="background:#2563eb;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="item-label">Информация профиля</div>
+          <div class="item-sub">Идентификатор учетной записи • Места • Личные данные</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="settings-item" onclick="openInfoModal('Устройства', 'S25 пользователя Данил<br>Статус: активно')">
+        <div class="item-icon" style="background:#4f46e5;">▣</div>
+        <div>
+          <div class="item-label">Устройства</div>
+          <div class="item-sub">S25 пользователя Данил</div>
+        </div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Безопасность и конфиденциальность', 'Рекомендуется добавить резервный адрес электронной почты для восстановления доступа.')">
+        <div class="item-icon" style="background:#6d28d9;">🛡</div>
+        <div>
+          <div class="item-label">Безопасность и конфиденциальность</div>
+          <div class="item-sub">Добавить эл. адрес для восстан.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="settings-item" onclick="openInfoModal('Способы оплаты', 'Быстрые покупки на устройствах Galaxy.')">
+        <div class="item-icon" style="background:#475569;">▭</div>
+        <div>
+          <div class="item-label">Способы оплаты</div>
+          <div class="item-sub">Быстрые покупки на устройствах Galaxy.</div>
+        </div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Подписки', 'Отслеживание планов и защиты Care+.')">
+        <div class="item-icon" style="background:#5b5bd6;">📅</div>
+        <div>
+          <div class="item-label">Подписки</div>
+          <div class="item-sub">Отслеживание планов и защиты Care+.</div>
+        </div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Награды', 'Просмотрите полученные бонусы и баллы Samsung Rewards.')">
+        <div class="item-icon" style="background:#64748b;">✦</div>
+        <div>
+          <div class="item-label">Награды</div>
+          <div class="item-sub">Просмотрите полученные бонусы.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-caption">Приложения и функции</div>
+
+    <div class="card">
+      <div class="settings-item" onclick="openInfoModal('Samsung Cloud', 'Резервное копирование и синхронизация данных.')">
+        <div class="item-icon" style="background:#2563eb;">☁</div>
+        <div class="item-label">Samsung Cloud</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Galaxy AI', 'Интеллектуальные функции и обработка данных.')">
+        <div class="item-icon" style="background:linear-gradient(135deg,#38bdf8,#818cf8);">✦</div>
+        <div class="item-label">Galaxy AI</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Общий доступ Galaxy', 'Быстрый обмен файлами между устройствами Galaxy.')">
+        <div class="item-icon" style="background:#1d4ed8;">◉</div>
+        <div class="item-label">Общий доступ Galaxy</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Samsung Pass', 'Хранилище паролей и биометрическая авторизация.')">
+        <div class="item-icon" style="background:#4338ca;font-size:9px;font-weight:700;">Pass</div>
+        <div class="item-label">Samsung Pass</div>
+      </div>
+      <div class="settings-item" onclick="openInfoModal('Приложения и сервисы Samsung', 'Управление подключёнными сервисами и приложениями Samsung.')">
+        <div class="item-icon" style="background:#7e22ce;">⊞</div>
+        <div class="item-label">Приложения и сервисы Samsung</div>
+      </div>
+    </div>
+
+    <button class="logout-btn" onclick="openSimpleModal('Выйти из аккаунта?', ['Выйти', 'Отмена'])">Выйти</button>
+  </div>
+
+  <!-- BATTERY MAIN VIEW -->
+  <div id="batteryView" class="view">
+    <div class="hero-title">Батарея</div>
+    <div class="nav-bar">
+      <button class="back-btn" onclick="showView('settingsHomeView')">‹</button>
+    </div>
+
+    <div class="battery-summary">
+      <div class="battery-top-row">
+        <div class="battery-percent" id="mainPercent" onclick="openManualBatteryModal()">33%</div>
+        <div class="battery-remaining" id="mainRemaining">Осталось: 4 час 2 мин.</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="mainProgress"></div>
+      </div>
+      <div class="battery-hint">
+        <span id="fullChargeHint">Полный заряд будет сохраняться примерно 12 ч 20 мин.</span>
+        <span class="info-dot">i</span>
+      </div>
+      <button class="power-save-pill" id="powerSaveBtn" onclick="togglePowerSave()">
+        <span>🔋</span>
+        <span id="powerSaveLabel">Включить энергосбережение</span>
+      </button>
+    </div>
+
+    <div class="card card-padded">
+      <div class="dropdown-header" onclick="openPeriodModal()">
+        <span id="periodLabel">С момента последней зарядки</span>
+        <span style="font-size:13px;">▾</span>
+      </div>
+      <div class="meta-line" id="lastChargeMeta">
+        Уровень последней зарядки: 100%<br>
+        Зарядка остановлена 8 час 6 мин. назад
+      </div>
+
+      <div class="graph-wrap">
+        <svg class="graph-svg" id="mainGraphSvg" viewBox="0 0 320 140"></svg>
+        <div class="graph-footer" id="mainGraphFooter">Осталось: 4 час 2 мин.</div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot-solid"></span><span>Уровень заряда аккумулятора</span></div>
+        <div class="legend-item"><span class="dot-est"></span><span>Приблизительный уровень заряда</span></div>
+        <div class="legend-item"><span class="dot-dashed"></span><span>Примерный уровень с режимом энергосбережения</span></div>
+      </div>
+
+      <div class="usage-header" id="mainUsagePct">Использование аккумулятора: 67%</div>
+      <div id="mainAppsList"></div>
+      <button class="details-btn" onclick="showView('batteryDetailsView')">Просмотреть сведения</button>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="togglePowerSave()">
+        <div class="setting-title">Энергосбережение</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="powerSaveSwitch" onchange="syncPowerSave(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Ограничения в фоновом режиме', 'Приложения в режиме сна и глубокого сна.')">
+        <div class="setting-title">Ограничения в фоновом режиме</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openSimpleModal('Защита аккумулятора', ['Базовая', 'Адаптивная', 'Максимальная'], 'protection')">
+        <div>
+          <div class="setting-title">Защита аккумулятора</div>
+          <div class="setting-sub" id="protectionLabel">Базовая</div>
+        </div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row" onclick="openInfoModal('Сведения об аккумуляторе', 'Типичная емкость: 5000 мА·ч<br>Номинальная емкость: 4855 мА·ч<br>Состояние: Хорошее')">
+        <div class="setting-title">Сведения об аккумуляторе</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Настройки зарядки', 'Быстрая зарядка и быстрая беспроводная зарядка.')">
+        <div class="setting-title">Настройки зарядки</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Беспроводная обратная зарядка', 'Заряжайте другие устройства, приложив их к задней панели смартфона.')">
+        <div class="setting-title">Беспроводная обратная зарядка</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="setting-row" onclick="openInfoModal('Автозатемнение экрана', 'Затемнение экрана при уровне заряда ниже 5%.')">
+        <div class="setting-title">Автозатемнение экрана</div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#9a9a9a;padding:0 22px 14px;margin-top:-6px;">
+      Затемнение экрана при уровне заряда ниже 5%.
+    </div>
+
+    <div style="padding:4px 22px 24px;">
+      <div style="font-size:16px;font-weight:700;margin-bottom:8px;">Совет</div>
+      <div style="font-size:14px;color:#d4d4d4;line-height:1.45;margin-bottom:8px;">
+        Узнайте больше об аккумуляторе телефона и о том, как его обслуживать.
+      </div>
+      <div style="font-size:14px;color:#60a5fa;text-decoration:underline;cursor:pointer;" onclick="openInfoModal('Информация об аккумуляторе Galaxy', 'Поддерживайте уровень заряда в диапазоне от 20% до 85% и избегайте перегрева для продления срока службы аккумулятора.')">
+        Информация об аккумуляторе Galaxy
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BATTERY DETAILS VIEW -->
+  <div id="batteryDetailsView" class="view">
+    <div class="top-nav-title">
+      <button class="icon-btn" onclick="showView('batteryView')">‹</button>
+      <h1 id="detailsTopTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:310px;">С момента последней зарядки</h1>
+    </div>
+
+    <div class="card card-padded" style="margin-top:4px;">
+      <div class="details-header-title" id="detailsHeaderTitle" style="margin-top:2px;">Использовано 83% за 9 час 46 мин.</div>
+      <div class="details-subline" id="detailsScreenTimes">
+        Время работы экрана: 11 мин.<br>
+        Время с выключенным экраном: 9 час 35 мин.
+      </div>
+
+      <div class="graph-wrap">
+        <svg class="graph-svg" id="detailsGraphSvg" viewBox="0 0 320 140"></svg>
+        <div class="graph-footer" id="detailsGraphFooter">Осталось: 2 час 13 мин.</div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot-solid"></span><span>Уровень заряда аккумулятора</span></div>
+        <div class="legend-item"><span class="dot-est"></span><span>Приблизительный уровень заряда</span></div>
+        <div class="legend-item"><span class="dot-dashed"></span><span>Примерный уровень с режимом энергосбережения</span></div>
+      </div>
+
+      <div class="section-label">Потребление приложениями и функциями</div>
+      <div id="detailsAppsList"></div>
+    </div>
+  </div>
+
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modalTitle"></div>
+    <div id="modalBody"></div>
+    <button class="modal-close" onclick="hideModal()">Закрыть</button>
+  </div>
+</div>
+
+<script>
+  const SETTINGS_GROUPS = [
+    [
+      { label: 'Гарантия и обслуживание', bg: '#4ade80', icon: '❤', action: () => showView('warrantyView') }
+    ],
+    [
+      { label: 'Подключения', bg: '#3b82f6', icon: '📶' },
+      { label: 'Подключенные устройства', bg: '#2563eb', icon: '▣' }
+    ],
+    [
+      { label: 'Galaxy AI', bg: '#60a5fa', icon: '✦' },
+      { label: 'Режимы и сценарии', bg: '#8b5cf6', icon: '◷' },
+      { label: 'Звуки и вибрация', bg: '#7c3aed', icon: '🔊' },
+      { label: 'Уведомления', bg: '#f97316', icon: '🔔' }
+    ],
+    [
+      { label: 'Дисплей', bg: '#84cc16', icon: '☀' },
+      { label: 'Батарея', bg: '#22c55e', icon: '🔋', action: () => openBattery() }
+    ],
+    [
+      { label: 'Обои и стиль', bg: '#ec4899', icon: '🖼' },
+      { label: 'Темы', bg: '#f43f5e', icon: '🖌' },
+      { label: 'Главный экран', bg: '#3b82f6', icon: '⌂' },
+      { label: 'Экран блокировки и AOD', bg: '#2563eb', icon: '🔒' }
+    ],
+    [
+      { label: 'Безопасность и конфиденциальность', bg: '#6366f1', icon: '🛡' },
+      { label: 'Локация', bg: '#8b5cf6', icon: '📍' },
+      { label: 'Экстренные ситуации и безопасность', bg: '#ef4444', icon: '🚨' }
+    ],
+    [
+      { label: 'Учетные записи и архивация', bg: '#3b82f6', icon: '↻' },
+      { label: 'Службы Google', bg: '#4f46e5', icon: 'G' }
+    ],
+    [
+      { label: 'Дополнительные функции', bg: '#f59e0b', icon: '⚙' }
+    ],
+    [
+      { label: 'Использование устройства', bg: '#22c55e', icon: '◉' },
+      { label: 'Родительский контроль', bg: '#3b82f6', icon: '👤' },
+      { label: 'Обслуживание устройства', bg: '#6366f1', icon: '◌' },
+      { label: 'Приложения', bg: '#2563eb', icon: '⊞' }
+    ],
+    [
+      { label: 'Общие настройки', bg: '#64748b', icon: '☰' },
+      { label: 'Специальные возможности', bg: '#84cc16', icon: '☍' }
+    ],
+    [
+      { label: 'Обновление ПО', bg: '#2563eb', icon: '↓', badge: true },
+      { label: 'Советы и руководство', bg: '#facc15', icon: '💡', darkText: true },
+      { label: 'Сведения о телефоне', bg: '#64748b', icon: 'i' },
+      { label: 'Параметры разработчика', bg: '#64748b', icon: '{}' }
+    ]
+  ];
+
+  const MANDATORY_APPS = [
+    { name: 'Закрепление', img: 'data:image/jpeg;base64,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', icon: 'З', bg: '#334155' },
+    { name: 'Калькулятор', img: 'data:image/jpeg;base64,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', icon: '+-', bg: '#16a34a' },
+    { name: 'Машинистам', img: 'data:image/jpeg;base64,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', icon: 'ржд', bg: '#0c4a6e' }
+  ];
+
+  const APP_POOL = [
+    { name: 'VK', icon: 'VK', bg: '#2787F5' },
+    { name: '2ГИС', icon: '2G', bg: '#2ECC71' },
+    { name: 'Telegram', icon: 'TG', bg: '#2AABEE' },
+    { name: 'WhatsApp', icon: 'WA', bg: '#25D366' },
+    { name: 'MAX', icon: 'M', bg: '#4F46E5' },
+    { name: 'Альфа-Банк', icon: 'А', bg: '#EF3124' },
+    { name: 'Google', icon: 'G', bg: '#4285F4' },
+    { name: 'ВТБ', icon: 'В', bg: '#0A2896' },
+    { name: 'Т-Банк', icon: 'Т', bg: '#FFDD2D' },
+    { name: 'Яндекс Go', icon: 'Я', bg: '#FACC15' },
+    { name: 'Системный UI', icon: 'UI', bg: '#6D28D9' },
+    { name: 'Главный экран One UI', icon: '⌂', bg: '#374151' },
+    { name: 'Связь с Windows', icon: 'W', bg: '#0284C7' }
+  ];
+
+  let state = {
+    level: 33,
+    charging: false,
+    powerSave: false,
+    screenMinutes: randInt(8, 14),
+    elapsedTotalMinutes: 586,
+    period: 'С момента последней зарядки',
+    protection: 'Базовая',
+    apps: []
+  };
+
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  function formatDuration(mins) {
+    const h = Math.floor(mins / 60);
+    const m = Math.floor(mins % 60);
+    if (h <= 0) return `${m} мин.`;
+    return `${h} час ${m} мин.`;
+  }
+  function formatMinWord(m) {
+    if (m <= 0) return 'Менее 1 минуты на экране';
+    if (m === 1) return '1 минута использования';
+    if (m >= 2 && m <= 4) return `${m} минуты использования`;
+    return `${m} минут использования`;
+  }
+
+  function renderSettings(query = '') {
+    const q = query.trim().toLowerCase();
+    const container = document.getElementById('settingsSectionsContainer');
+    let html = '';
+    SETTINGS_GROUPS.forEach(group => {
+      const filtered = q ? group.filter(item => item.label.toLowerCase().includes(q)) : group;
+      if (!filtered.length) return;
+      html += '<div class="card">';
+      filtered.forEach(item => {
+        const iconColor = item.darkText ? '#111' : '#fff';
+        const dot = item.badge ? '<span class="update-dot"></span>' : '';
+        let handler = `openExtraSection('${item.label}')`;
+        if (item.label === 'Батарея') handler = 'openBattery()';
+        if (item.label === 'Использование устройства') handler = 'openDeviceUsage()';
+        if (item.label === 'Гарантия и обслуживание') handler = "showView('warrantyView')";
+        if (item.label === 'Подключения') handler = "showView('connectionsView')";
+        if (item.label === 'Подключенные устройства') handler = "showView('connectedDevicesView')";
+        if (item.label === 'Galaxy AI') handler = "showView('galaxyAiView')";
+        if (item.label === 'Режимы и сценарии') handler = "showView('modesView')";
+        if (item.label === 'Звуки и вибрация') handler = "showView('soundsView')";
+        if (item.label === 'Уведомления') handler = "showView('notificationsView')";
+        if (item.label === 'Дисплей') handler = "showView('displayView')";
+        if (item.label === 'Экран блокировки и AOD') handler = "showView('lockScreenView')";
+        html += `
+          <div class="settings-item" onclick="${handler}">
+            <div class="item-icon" style="background:${item.bg};color:${iconColor};">${item.icon}</div>
+            <div class="item-label">${item.label}${dot}</div>
+          </div>
+        `;
+      });
+      html += '</div>';
+    });
+    container.innerHTML = html || '<div class="card card-padded" style="text-align:center;color:#9a9a9a;">Ничего не найдено</div>';
+  }
+
+  function filterSettings(val) {
+    renderSettings(val);
+  }
+
+  const EXTRA_SECTIONS = {
+    'Обои и стиль': {
+      groups: [
+        [
+          { title: 'Изменить обои', sub: 'Главный экран и экран блокировки', type: 'info', text: 'Выбор изображений из галереи, динамических и системных обоев Galaxy.' },
+          { title: 'Цветовая палитра', sub: 'Выключено', type: 'switch', checked: false }
+        ],
+        [
+          { title: 'Затемнять обои в темном режиме', type: 'switch', checked: true },
+          { title: 'Применить палитру к значкам', type: 'switch', checked: false }
+        ]
+      ]
+    },
+    'Темы': {
+      groups: [
+        [
+          { title: 'Galaxy Themes', sub: 'Темы, обои, значки и AOD', type: 'info', text: 'Магазин оформления Samsung Galaxy Themes.' },
+          { title: 'Мои материалы', sub: 'Установлено: По умолчанию', type: 'info', text: 'Просмотр загруженных тем и наборов значков.' }
+        ]
+      ]
+    },
+    'Главный экран': {
+      groups: [
+        [
+          { title: 'Макет главного экрана', sub: 'Только главный экран / Главный экран и меню приложений', type: 'info', text: 'Выбор способа отображения всех установленных приложений.' },
+          { title: 'Сетка главного экрана', sub: '4×6', type: 'info', text: 'Настройка количества значков по горизонтали и вертикали.' },
+          { title: 'Сетка экрана приложений', sub: '4×5', type: 'info', text: 'Настройка сетки в меню приложений.' }
+        ],
+        [
+          { title: 'Показ экрана Google Discover', type: 'switch', checked: true },
+          { title: 'Поиск в главном экране', type: 'switch', checked: true },
+          { title: 'Метки на значках приложений', sub: 'С номером', type: 'switch', checked: true }
+        ],
+        [
+          { title: 'Блокировать макет главного экрана', type: 'switch', checked: false },
+          { title: 'Скрыть приложения на главном экране', type: 'info', text: 'Выбор приложений, которые не будут отображаться на рабочих столах.' }
+        ]
+      ]
+    },
+    'Безопасность и конфиденциальность': {
+      groups: [
+        [
+          { title: 'Состояние безопасности', sub: 'Хорошее — угроз не найдено', type: 'info', text: 'Все ключевые параметры защиты устройства активны.' },
+          { title: 'Блокировка экрана', sub: 'PIN-код, Отпечатки пальцев', type: 'nav', target: 'lockScreenView' },
+          { title: 'Защита приложений', sub: 'Проверка приложений включена', type: 'switch', checked: true }
+        ],
+        [
+          { title: 'Диспетчер разрешений', sub: 'Камера, микрофон, геолокация', type: 'info', text: 'Просмотр и отзыв разрешений, выданных приложениям.' },
+          { title: 'Оповещать о доступе к буферу обмена', type: 'switch', checked: true },
+          { title: 'Автоблокировщик', sub: 'Защита от установки из неизвестных источников', type: 'switch', checked: false }
+        ]
+      ]
+    },
+    'Локация': {
+      groups: [
+        [
+          { title: 'Геолокация', sub: 'Используется для карт и погоды', type: 'switch', checked: true },
+          { title: 'Разрешения приложений', sub: 'Управление доступом к местоположению', type: 'info', text: 'Просмотр приложений с доступом к вашей геопозиции.' }
+        ],
+        [
+          { title: 'Повышение точности', sub: 'Сканирование Wi-Fi и Bluetooth', type: 'switch', checked: true },
+          { title: 'Сервисы геолокации', sub: 'Экстренные службы, Google Локация', type: 'info', text: 'Системные службы, использующие данные GPS и сети.' }
+        ]
+      ]
+    },
+    'Экстренные ситуации и безопасность': {
+      groups: [
+        [
+          { title: 'Медицинская карта', sub: 'Группа крови, аллергии, лекарства', type: 'info', text: 'Данные, доступные спасателям на экране блокировки.' },
+          { title: 'Экстренные контакты', sub: 'Не добавлено', type: 'info', text: 'Добавьте контакты для быстрой связи в экстренной ситуации.' }
+        ],
+        [
+          { title: 'Экстренное оповещение SOS', sub: '5 нажатий боковой кнопки', type: 'switch', checked: true },
+          { title: 'Оповещения о землетрясениях', type: 'switch', checked: true },
+          { title: 'Оповещения о ЧС', type: 'switch', checked: true }
+        ]
+      ]
+    },
+    'Учетные записи и архивация': {
+      groups: [
+        [
+          { title: 'Управление учетными записями', sub: 'Samsung account, Google, Telegram', type: 'nav', target: 'accountView' },
+          { title: 'Samsung Cloud', sub: 'Архивация и восстановление данных', type: 'info', text: 'Последняя резервная копия выполнена сегодня.' }
+        ],
+        [
+          { title: 'Smart Switch', sub: 'Перенос данных с другого устройства', type: 'info', text: 'Передача контактов, фото и настроек по кабелю или Wi-Fi.' },
+          { title: 'Google Диск', sub: 'Резервное копирование включено', type: 'switch', checked: true }
+        ]
+      ]
+    },
+    'Службы Google': {
+      groups: [
+        [
+          { title: 'Аккаунт Google', sub: 'Управление данными и безопасностью', type: 'info', text: 'Настройки профиля Google, подписок и конфиденциальности.' },
+          { title: 'Автозаполнение', sub: 'Пароли, адреса и способы оплаты', type: 'info', text: 'Служба автозаполнения Google.' },
+          { title: 'Найти устройство', sub: 'Включено', type: 'switch', checked: true }
+        ],
+        [
+          { title: 'Резервное копирование', sub: 'Фото, контакты, настройки', type: 'switch', checked: true },
+          { title: 'Обмен с окружением', sub: 'Quick Share', type: 'info', text: 'Быстрая передача файлов на устройства Android.' }
+        ]
+      ]
+    },
+    'Дополнительные функции': {
+      groups: [
+        [
+          { title: 'Боковая кнопка', sub: 'Двойное нажатие: Камера', type: 'info', text: 'Настройка действий при двойном нажатии и удержании.' },
+          { title: 'Движения и жесты', sub: 'Включение при поднятии, скриншот ладонью', type: 'info', text: 'Умные жесты для быстрого управления телефоном.' },
+          { title: 'Режим работы одной рукой', type: 'switch', checked: false }
+        ],
+        [
+          { title: 'Двойной профиль приложений', sub: 'Telegram, WhatsApp', type: 'info', text: 'Использование второго аккаунта в мессенджерах.' },
+          { title: 'Лаборатория', sub: 'Экспериментальные функции One UI', type: 'info', text: 'Разделённый экран и многооконный режим для всех приложений.' }
+        ]
+      ]
+    },
+    'Использование устройства': {
+      groups: [
+        [
+          { title: 'Экранное время сегодня', sub: 'Зависит от активности (см. Батарея)', type: 'nav', target: 'batteryView' },
+          { title: 'Таймеры приложений', sub: 'Ограничение времени использования', type: 'info', text: 'Установите дневной лимит для выбранных приложений.' },
+          { title: 'Мониторинг громкости', sub: 'Безопасный уровень', type: 'info', text: 'Отслеживание громкости в наушниках.' }
+        ]
+      ]
+    },
+    'Родительский контроль': {
+      groups: [
+        [
+          { title: 'Настроить родительский контроль', sub: 'Google Family Link', type: 'info', text: 'Контроль экранного времени, фильтры контента и ограничение загрузок для детского аккаунта.' }
+        ]
+      ]
+    },
+    'Обслуживание устройства': {
+      groups: [
+        [
+          { title: 'Батарея', sub: 'Уровень заряда и статистика', type: 'nav', target: 'batteryView' },
+          { title: 'Хранилище', sub: 'Использовано 112 ГБ из 256 ГБ', type: 'info', text: 'Изображения, видео, приложения и кэш.' },
+          { title: 'ОЗУ (RAM)', sub: 'Использовано 6,4 ГБ из 12 ГБ', type: 'info', text: 'Очистка фоновых процессов и функция RAM Plus.' }
+        ],
+        [
+          { title: 'Защита устройства', sub: 'Хорошее состояние', type: 'info', text: 'Проверка безопасности устройства не выявила угроз.' },
+          { title: 'Автоматическая оптимизация', sub: 'Ежедневно', type: 'switch', checked: true }
+        ]
+      ]
+    },
+    'Приложения': {
+      groups: [
+        [
+          { title: 'Приложения по умолчанию', sub: 'Браузер, телефон, SMS', type: 'info', text: 'Выбор стандартных программ для открытия ссылок и файлов.' },
+          { title: 'Настройки приложений Samsung', type: 'info', text: 'Обновление и параметры встроенных приложений One UI.' }
+        ],
+        [
+          { title: 'Telegram', sub: '312 МБ', type: 'info', text: 'Разрешения, уведомления и использование памяти Telegram.' },
+          { title: 'VK', sub: '485 МБ', type: 'info', text: 'Разрешения, уведомления и кэш VK.' },
+          { title: 'Instagram', sub: '620 МБ', type: 'info', text: 'Разрешения, уведомления и данные Instagram.' },
+          { title: '2ГИС', sub: '940 МБ', type: 'info', text: 'Офлайн-карты, разрешения и хранилище 2ГИС.' }
+        ]
+      ]
+    },
+    'Общие настройки': {
+      groups: [
+        [
+          { title: 'Язык', sub: 'Русский', type: 'info', text: 'Выбор основного и дополнительных языков интерфейса.' },
+          { title: 'Дата и время', sub: 'Автоматически по сети', type: 'switch', checked: true },
+          { title: 'Настройки клавиатуры Samsung', sub: 'Русский, English', type: 'info', text: 'Языки ввода, темы и автозамена.' }
+        ],
+        [
+          { title: 'Сброс', sub: 'Сброс настроек и заводские установки', type: 'info', text: 'Сброс параметров сети, специальных возможностей или всех данных.' }
+        ]
+      ]
+    },
+    'Специальные возможности': {
+      groups: [
+        [
+          { title: 'TalkBack', sub: 'Выключено', type: 'switch', checked: false },
+          { title: 'Улучшение отображения', sub: 'Масштаб, контрастность, цвета', type: 'info', text: 'Инструменты для более комфортного восприятия экрана.' },
+          { title: 'Повышение слышимости', sub: 'Моно-аудио, баланс звука', type: 'info', text: 'Настройки звука для людей с особенностями слуха.' }
+        ],
+        [
+          { title: 'Нарушение координации и взаимодействие', sub: 'Вспомогательное меню', type: 'info', text: 'Альтернативные способы управления касаниями и кнопками.' }
+        ]
+      ]
+    },
+    'Обновление ПО': {
+      groups: [
+        [
+          { title: 'Загрузка и установка', sub: 'Доступно обновление One UI', type: 'info', text: 'Доступен пакет обновлений безопасности. Подключитесь к Wi-Fi для загрузки.' },
+          { title: 'Автозагрузка по Wi-Fi', type: 'switch', checked: true },
+          { title: 'Последнее обновление', sub: 'Установлено успешно', type: 'info', text: 'Уровень обновления системы безопасности актуален.' }
+        ]
+      ]
+    },
+    'Советы и руководство': {
+      groups: [
+        [
+          { title: 'Новые функции One UI', sub: 'Обзор возможностей интерфейса', type: 'info', text: 'Краткое знакомство с новыми инструментами и AI-функциями.' },
+          { title: 'Руководство пользователя', sub: 'Полная справка по Galaxy S25', type: 'info', text: 'Подробные инструкции по настройке и использованию смартфона.' }
+        ]
+      ]
+    },
+    'Сведения о телефоне': {
+      groups: [
+        [
+          { title: 'Имя устройства', sub: 'S25 пользователя Данил', type: 'info', text: 'Название устройства для Bluetooth, Wi-Fi Direct и Quick Share.' },
+          { title: 'Название модели', sub: 'SM-S931B', type: 'info', text: 'Samsung Galaxy S25' },
+          { title: 'Сведения о ПО', sub: 'One UI / Android', type: 'info', text: 'Версия прошивки, номер сборки и уровень безопасности.' },
+          { title: 'Сведения об аккумуляторе', sub: '5000 мА·ч (типичная)', type: 'nav', target: 'batteryView' }
+        ],
+        [
+          { title: 'Юридическая информация', type: 'info', text: 'Лицензии с открытым исходным кодом и политика конфиденциальности.' },
+          { title: 'Состояние', sub: 'IP-адрес, Bluetooth, SIM', type: 'info', text: 'Техническая информация о подключениях и времени работы.' }
+        ]
+      ]
+    },
+    'Параметры разработчика': {
+      groups: [
+        [
+          { title: 'Включено', type: 'switch', checked: true },
+          { title: 'Отладка по USB', type: 'switch', checked: false },
+          { title: 'Оставлять экран включенным', sub: 'Во время зарядки', type: 'switch', checked: false }
+        ],
+        [
+          { title: 'Анимация окон', sub: '1x', type: 'info', text: 'Изменение скорости системной анимации.' },
+          { title: 'Анимация переходов', sub: '1x', type: 'info', text: 'Изменение скорости переходов между экранами.' },
+          { title: 'Минимальная ширина', sub: '411 dp', type: 'info', text: 'Настройка плотности отображения элементов на экране.' }
+        ]
+      ]
+    }
+  };
+
+  function openExtraSection(title) {
+    const data = EXTRA_SECTIONS[title];
+    if (!data) {
+      openInfoModal(title, `Раздел «${title}» в настройках устройства.`);
+      return;
+    }
+    document.getElementById('genericSectionTitle').textContent = title;
+    let html = '';
+    data.groups.forEach(group => {
+      html += '<div class="card">';
+      group.forEach(row => {
+        const subHtml = row.sub ? `<div class="setting-sub">${row.sub}</div>` : '';
+        if (row.type === 'switch') {
+          html += `
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">${row.title}</div>
+                ${subHtml}
+              </div>
+              <label class="switch" onclick="event.stopPropagation()">
+                <input type="checkbox" ${row.checked ? 'checked' : ''}>
+                <span class="slider"></span>
+              </label>
+            </div>`;
+        } else if (row.type === 'nav') {
+          html += `
+            <div class="setting-row" onclick="showView('${row.target}')">
+              <div>
+                <div class="setting-title">${row.title}</div>
+                ${subHtml}
+              </div>
+            </div>`;
+        } else {
+          const safeText = (row.text || '').replace(/'/g, "\\'");
+          const safeTitle = row.title.replace(/'/g, "\\'");
+          html += `
+            <div class="setting-row" onclick="openInfoModal('${safeTitle}', '${safeText}')">
+              <div>
+                <div class="setting-title">${row.title}</div>
+                ${subHtml}
+              </div>
+            </div>`;
+        }
+      });
+      html += '</div>';
+    });
+    document.getElementById('genericSectionBody').innerHTML = html;
+    showView('genericSectionView');
+  }
+
+  function setDisplayTheme(mode) {
+    const lLbl = document.getElementById('themeLightLabel');
+    const lRad = document.getElementById('themeLightRadio');
+    const dLbl = document.getElementById('themeDarkLabel');
+    const dRad = document.getElementById('themeDarkRadio');
+    if (mode === 'light') {
+      lLbl.style.color = '#60a5fa'; lLbl.style.fontWeight = '600';
+      lRad.style.borderColor = '#3b82f6';
+      lRad.style.display = 'flex'; lRad.style.alignItems = 'center'; lRad.style.justifyContent = 'center';
+      lRad.innerHTML = '<div style="width:9px;height:9px;border-radius:50%;background:#3b82f6;"></div>';
+      dLbl.style.color = '#d4d4d4'; dLbl.style.fontWeight = '500';
+      dRad.style.borderColor = '#71717a'; dRad.innerHTML = '';
+    } else {
+      dLbl.style.color = '#60a5fa'; dLbl.style.fontWeight = '600';
+      dRad.style.borderColor = '#3b82f6';
+      dRad.style.display = 'flex'; dRad.style.alignItems = 'center'; dRad.style.justifyContent = 'center';
+      dRad.innerHTML = '<div style="width:9px;height:9px;border-radius:50%;background:#3b82f6;"></div>';
+      lLbl.style.color = '#d4d4d4'; lLbl.style.fontWeight = '500';
+      lRad.style.borderColor = '#71717a'; lRad.innerHTML = '';
+    }
+  }
+
+  function setSoundMode(mode) {
+    const map = {
+      sound: { label: 'modeSoundLabel', radio: 'modeSoundRadio' },
+      vibrate: { label: 'modeVibrateLabel', radio: 'modeVibrateRadio' },
+      mute: { label: 'modeMuteLabel', radio: 'modeMuteRadio' }
+    };
+    Object.keys(map).forEach(k => {
+      const lbl = document.getElementById(map[k].label);
+      const rad = document.getElementById(map[k].radio);
+      if (k === mode) {
+        lbl.style.color = '#60a5fa';
+        lbl.style.fontWeight = '600';
+        rad.style.borderColor = '#3b82f6';
+        rad.style.display = 'flex';
+        rad.style.alignItems = 'center';
+        rad.style.justifyContent = 'center';
+        rad.innerHTML = '<div style="width:9px;height:9px;border-radius:50%;background:#3b82f6;"></div>';
+      } else {
+        lbl.style.color = '#f5f5f5';
+        lbl.style.fontWeight = '500';
+        rad.style.borderColor = '#71717a';
+        rad.innerHTML = '';
+      }
+    });
+  }
+
+  function showView(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function renderDeviceUsage() {
+    if (!state.apps || state.apps.length < 3) generateApps();
+    const totalMins = state.screenMinutes;
+    document.getElementById('duTotalTime').textContent = `${totalMins} мин.`;
+
+    const top3 = state.apps.slice(0, 3);
+    const colors = ['#3b82f6', '#22d3ee', '#4ade80'];
+    const sumTop = top3.reduce((s, a) => s + Math.max(1, a.mins), 0) || 1;
+
+    // Draw donut chart
+    const r = 44;
+    const circ = 2 * Math.PI * r;
+    let offset = 0;
+    let circles = `<circle cx="58" cy="58" r="${r}" fill="none" stroke="#3f3f46" stroke-width="18"/>`;
+    top3.forEach((a, i) => {
+      const val = Math.max(1, a.mins);
+      const seg = (val / sumTop) * circ;
+      circles += `<circle cx="58" cy="58" r="${r}" fill="none" stroke="${colors[i]}" stroke-width="18" stroke-dasharray="${seg.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 58 58)"/>`;
+      offset += seg;
+    });
+    document.getElementById('duDonutSvg').innerHTML = circles;
+
+    // Top 3 list
+    document.getElementById('duTopAppsList').innerHTML = top3.map((app, i) => {
+      const textColor = app.bg === '#FFDD2D' || app.bg === '#FACC15' ? '#111' : '#fff';
+      const iconHtml = app.img
+        ? `<img src="${app.img}" alt="${app.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="width:24px;height:24px;border-radius:7px;object-fit:cover;flex-shrink:0;"><div class="app-icon" style="display:none;width:24px;height:24px;border-radius:7px;font-size:10px;margin-right:0;background:${app.bg};color:${textColor};">${app.icon || app.name[0]}</div>`
+        : `<div class="app-icon" style="width:24px;height:24px;border-radius:7px;font-size:10px;margin-right:0;background:${app.bg};color:${textColor};">${app.icon}</div>`;
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span style="width:4px;height:18px;border-radius:2px;background:${colors[i]};flex-shrink:0;"></span>
+            ${iconHtml}
+            <span style="font-size:15px;color:#f5f5f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${app.name}</span>
+          </div>
+          <span style="font-size:15px;font-weight:600;color:#f5f5f5;flex-shrink:0;">${Math.max(1, app.mins)} мин</span>
+        </div>
+      `;
+    }).join('');
+
+    // Timers list
+    document.getElementById('duTimersList').innerHTML = top3.slice(0, 2).map(app => `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+          <div onclick="openInfoModal('Таймер для ${app.name}', 'Выберите дневной лимит использования для приложения «${app.name}».')" style="width:34px;height:34px;border-radius:50%;background:#52525b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0;">+</div>
+          <div style="min-width:0;">
+            <div style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${app.name}</div>
+            <div style="font-size:13px;color:#9a9a9a;">${Math.max(1, app.mins)} мин</div>
+          </div>
+        </div>
+        <button onclick="openSimpleModal('Таймер: ${app.name}', ['15 мин.', '30 мин.', '1 час', 'Без лимита'])" style="background:#3a3a40;color:#fff;border:none;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;">
+          Установ. таймер
+        </button>
+      </div>
+    `).join('');
+  }
+
+  const WEEK_DAYS_SHORT = ['П', 'В', 'С', 'Ч', 'П', 'С', 'В'];
+  const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  let duSelectedIdx = null;
+  const duDayDataCache = {};
+
+  function getCurrentWeekDates() {
+    const now = new Date();
+    const dayOfWeek = now.getDay(); // 0=Sun, 1=Mon..6=Sat
+    const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+    const monday = new Date(now);
+    monday.setHours(0, 0, 0, 0);
+    monday.setDate(now.getDate() + mondayOffset);
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + i);
+      days.push(d);
+    }
+    const todayIdx = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+    return { days, todayIdx };
+  }
+
+  function getDayStats(idx) {
+    if (duDayDataCache[idx]) return duDayDataCache[idx];
+    const totalMins = randInt(9, 14);
+    const top3 = (state.apps && state.apps.length >= 3 ? state.apps.slice(0, 3) : MANDATORY_APPS).map(a => ({ name: a.name }));
+    const m0 = randInt(3, Math.max(3, totalMins - 4));
+    const m1 = randInt(2, Math.max(2, totalMins - m0 - 2));
+    const m2 = Math.max(1, totalMins - m0 - m1);
+    const minsArr = [m0, m1, m2];
+    duDayDataCache[idx] = {
+      totalMins,
+      apps: top3.map((a, i) => ({ name: a.name, mins: minsArr[i] }))
+    };
+    return duDayDataCache[idx];
+  }
+
+  function selectDuDate(idx) {
+    duSelectedIdx = idx;
+    renderDuPanel();
+  }
+
+  function renderDuPanel() {
+    if (!state.apps || state.apps.length < 3) generateApps();
+    const { days, todayIdx } = getCurrentWeekDates();
+    if (duSelectedIdx === null) duSelectedIdx = todayIdx;
+
+    // Render top date selector row
+    const dateRowEl = document.getElementById('duDateRow');
+    if (dateRowEl) {
+      dateRowEl.innerHTML = days.map((d, i) => {
+        const isSelected = i === duSelectedIdx;
+        const isFuture = i > todayIdx;
+        const style = isSelected
+          ? 'font-size:15px;font-weight:700;color:#fff;background:#27272a;border-radius:999px;padding:7px 14px;cursor:pointer;'
+          : `font-size:15px;color:${isFuture ? '#52525b' : '#9a9a9a'};padding:6px 10px;cursor:pointer;`;
+        return `<span style="${style}" onclick="selectDuDate(${i})">${d.getDate()}</span>`;
+      }).join('');
+    }
+
+    // Update label (Сегодня / Вчера / дата)
+    const labelEl = document.getElementById('duSelectedDateLabel');
+    if (labelEl) {
+      const selDate = days[duSelectedIdx];
+      if (duSelectedIdx === todayIdx) labelEl.textContent = 'Сегодня';
+      else if (duSelectedIdx === todayIdx - 1) labelEl.textContent = 'Вчера';
+      else labelEl.textContent = `${selDate.getDate()} ${MONTHS_GEN[selDate.getMonth()]}`;
+    }
+
+    // Sync today's stats with main battery screen time (9-14 min), other dates get 9-14 min too
+    let totalMins, top3;
+    if (duSelectedIdx === todayIdx) {
+      totalMins = state.screenMinutes;
+      top3 = state.apps.slice(0, 3).map(a => ({ name: a.name, mins: Math.max(1, a.mins) }));
+    } else {
+      const dayStats = getDayStats(duSelectedIdx);
+      totalMins = dayStats.totalMins;
+      top3 = dayStats.apps;
+    }
+
+    document.getElementById('panelTotalTime').textContent = `${totalMins} мин.`;
+    const colors = ['#3b82f6', '#22d3ee', '#4ade80'];
+    const sumTop = top3.reduce((s, a) => s + Math.max(1, a.mins), 0) || 1;
+
+    // Stacked vertical bar chart on selected day
+    const xPositions = [36, 74, 113, 152, 191, 230, 268];
+    const maxScale = 20;
+    const barMaxH = 100;
+    const barTotalH = Math.max(18, Math.round((totalMins / maxScale) * barMaxH));
+    const yBase = 120;
+    let curY = yBase;
+    let rects = '';
+    const selX = xPositions[duSelectedIdx];
+    top3.forEach((a, i) => {
+      const val = Math.max(1, a.mins);
+      const h = Math.max(6, Math.round((val / sumTop) * barTotalH));
+      curY -= h;
+      rects += `<rect x="${selX - 5}" y="${curY}" width="10" height="${h}" rx="3" fill="${colors[i]}"/>`;
+    });
+
+    const dayLabelsSvg = WEEK_DAYS_SHORT.map((lbl, i) => {
+      const cx = xPositions[i];
+      if (i === duSelectedIdx) {
+        return `<circle cx="${cx}" cy="135" r="9" fill="#e5e5e5"/><text x="${cx}" y="139" text-anchor="middle" fill="#000" font-size="11" font-weight="700">${lbl}</text>`;
+      }
+      return `<text x="${cx}" y="139" text-anchor="middle" fill="#888" font-size="11">${lbl}</text>`;
+    }).join('');
+
+    document.getElementById('panelTimeChartSvg').innerHTML = `
+      <line x1="12" y1="20" x2="280" y2="20" stroke="#2c2c2e" stroke-width="1"/>
+      <text x="285" y="24" fill="#888" font-size="10">20 мин</text>
+      <line x1="12" y1="70" x2="280" y2="70" stroke="#2c2c2e" stroke-width="1"/>
+      <text x="285" y="74" fill="#888" font-size="10">10 мин</text>
+      <line x1="12" y1="120" x2="280" y2="120" stroke="#3f3f46" stroke-width="1"/>
+      ${rects}
+      ${dayLabelsSvg}
+    `;
+
+    document.getElementById('panelTimeAppsList').innerHTML = top3.map((a, i) => `
+      <div onclick="openAppDetail('${a.name.replace(/'/g, "\\'")}', ${Math.max(1, a.mins)}, 'duPanelView')" style="display:flex;justify-content:space-between;align-items:center;font-size:14px;cursor:pointer;">
+        <span style="display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:${colors[i]};"></span>${a.name}</span>
+        <span style="font-weight:600;">${Math.max(1, a.mins)} мин</span>
+      </div>
+    `).join('');
+  }
+
+  let duAllAppsCache = [];
+
+  let currentDetailApp = { name: 'Google', mins: 1, prevView: 'duAllAppsView' };
+
+  function openAppDetail(name, mins, prevView) {
+    currentDetailApp = { name, mins: Math.max(0, Number(mins) || 0), prevView: prevView || 'duAllAppsView' };
+    renderAppDetail();
+    showView('duAppDetailView');
+  }
+
+  function goBackFromAppDetail() {
+    showView(currentDetailApp.prevView || 'duAllAppsView');
+  }
+
+  function buildHourlyChartSvg(value, maxVal, unitLabel) {
+    // 24h grid: 0, 6, 12, 18, 24(ч)
+    const barX = 24;
+    const yBase = 112;
+    const maxH = 84;
+    const h = value > 0 ? Math.max(8, Math.round((value / maxVal) * maxH)) : 0;
+    const midVal = Math.round(maxVal / 2);
+    return `
+      <rect x="12" y="18" width="66" height="94" fill="#121215"/>
+      <rect x="144" y="18" width="66" height="94" fill="#121215"/>
+      <line x1="12" y1="18" x2="276" y2="18" stroke="#2c2c2e" stroke-width="1"/>
+      <text x="282" y="22" fill="#888" font-size="10">${maxVal}${unitLabel}</text>
+      <line x1="12" y1="65" x2="276" y2="65" stroke="#2c2c2e" stroke-width="1"/>
+      <text x="282" y="69" fill="#888" font-size="10">${midVal}${unitLabel}</text>
+      <line x1="12" y1="112" x2="276" y2="112" stroke="#3f3f46" stroke-width="1"/>
+      ${h > 0 ? `<rect x="${barX}" y="${yBase - h}" width="8" height="${h}" rx="4" fill="#3b82f6"/>` : ''}
+      <text x="12" y="128" fill="#888" font-size="10">0</text>
+      <text x="78" y="128" text-anchor="middle" fill="#888" font-size="10">6</text>
+      <text x="144" y="128" text-anchor="middle" fill="#888" font-size="10">12</text>
+      <text x="210" y="128" text-anchor="middle" fill="#888" font-size="10">18</text>
+      <text x="276" y="128" text-anchor="end" fill="#888" font-size="10">24(ч)</text>
+    `;
+  }
+
+  function renderAppDetail() {
+    const { name, mins } = currentDetailApp;
+    const { days, todayIdx } = getCurrentWeekDates();
+    if (duSelectedIdx === null) duSelectedIdx = todayIdx;
+
+    document.getElementById('duAppDetailTitle').textContent = name;
+    document.getElementById('duAppDetailTime').textContent = `${mins} мин.`;
+    document.getElementById('duAppDetailTimeSub').textContent = `Экранное время приложения "${name}"`;
+
+    // Date row
+    document.getElementById('duAppDetailDateRow').innerHTML = days.map((d, i) => {
+      const isSelected = i === duSelectedIdx;
+      const isFuture = i > todayIdx;
+      const style = isSelected
+        ? 'font-size:15px;font-weight:700;color:#fff;background:#27272a;border-radius:999px;padding:7px 14px;cursor:pointer;'
+        : `font-size:15px;color:${isFuture ? '#52525b' : '#9a9a9a'};padding:6px 10px;cursor:pointer;`;
+      return `<span style="${style}" onclick="duSelectedIdx=${i};renderAppDetail();">${d.getDate()}</span>`;
+    }).join('');
+
+    const selDate = days[duSelectedIdx];
+    const lbl = document.getElementById('duAppDetailDateLabel');
+    if (duSelectedIdx === todayIdx) lbl.textContent = 'Сегодня';
+    else if (duSelectedIdx === todayIdx - 1) lbl.textContent = 'Вчера';
+    else lbl.textContent = `${selDate.getDate()} ${MONTHS_GEN[selDate.getMonth()]}`;
+
+    // Very small values as requested: launches always 1, notifications 0 or 1
+    const notifs = mins > 0 ? 1 : 0;
+    const launches = 1;
+
+    document.getElementById('duAppDetailNotifs').textContent = notifs;
+    document.getElementById('duAppDetailNotifsLabel').textContent = notifs === 1 ? 'уведомление' : 'уведомлений';
+    document.getElementById('duAppDetailLaunches').textContent = launches;
+    document.getElementById('duAppDetailLaunchesLabel').textContent = 'запуск';
+
+    document.getElementById('duAppDetailTimeChart').innerHTML = buildHourlyChartSvg(mins, 10, ' мин');
+    document.getElementById('duAppDetailNotifChart').innerHTML = buildHourlyChartSvg(notifs, 4, '');
+    document.getElementById('duAppDetailLaunchChart').innerHTML = buildHourlyChartSvg(launches, 4, '');
+  }
+
+  function openDuAllApps() {
+    if (!state.apps || state.apps.length < 3) generateApps();
+    const top3 = state.apps.slice(0, 3).map(a => ({
+      name: a.name,
+      img: a.img,
+      icon: a.icon,
+      bg: a.bg,
+      mins: Math.max(1, a.mins)
+    }));
+    const extrasCount = randInt(2, 3);
+    const extras = shuffle(APP_POOL).slice(0, extrasCount).map(a => ({
+      name: a.name,
+      icon: a.icon,
+      bg: a.bg,
+      mins: Math.random() < 0.4 ? 1 : 0
+    }));
+    duAllAppsCache = top3.concat(extras);
+    document.getElementById('duAllSearchInput').value = '';
+    renderDuAllApps(duAllAppsCache);
+    showView('duAllAppsView');
+  }
+
+  function renderDuAllApps(list) {
+    const el = document.getElementById('duAllAppsList');
+    if (!list.length) {
+      el.innerHTML = '<div style="padding:18px 0;text-align:center;color:#9a9a9a;">Ничего не найдено</div>';
+      return;
+    }
+    el.innerHTML = list.map(app => {
+      const textColor = app.bg === '#FFDD2D' || app.bg === '#FACC15' ? '#111' : '#fff';
+      const iconHtml = app.img
+        ? `<img src="${app.img}" alt="${app.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="width:36px;height:36px;border-radius:10px;object-fit:cover;margin-right:14px;flex-shrink:0;"><div class="app-icon" style="display:none;background:${app.bg};color:${textColor};">${app.icon || app.name[0]}</div>`
+        : `<div class="app-icon" style="background:${app.bg};color:${textColor};">${app.icon}</div>`;
+      const safeName = app.name.replace(/'/g, "\\'");
+      return `
+        <div class="app-row" style="cursor:pointer;" onclick="openAppDetail('${safeName}', ${app.mins}, 'duAllAppsView')">
+          ${iconHtml}
+          <div class="app-info">
+            <div class="app-name">${app.name}</div>
+            <div class="app-sub">${app.mins} мин</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterDuAllApps(q) {
+    const s = q.trim().toLowerCase();
+    renderDuAllApps(s ? duAllAppsCache.filter(a => a.name.toLowerCase().includes(s)) : duAllAppsCache);
+  }
+
+  function openDuPanel() {
+    renderDuPanel();
+    showView('duPanelView');
+  }
+
+  function openDeviceUsage() {
+    renderDeviceUsage();
+    showView('deviceUsageView');
+  }
+
+  function openBattery() {
+    generateApps();
+    renderBattery();
+    showView('batteryView');
+  }
+
+  function generateApps() {
+    state.screenMinutes = randInt(9, 14);
+    const others = shuffle(APP_POOL).slice(0, 9);
+    const picked = MANDATORY_APPS.concat(others);
+    const topPcts = [
+      randInt(65, 94) / 10,
+      randInt(45, 64) / 10,
+      randInt(25, 44) / 10
+    ];
+    let remainingScreen = state.screenMinutes;
+    state.apps = picked.map((app, idx) => {
+      let pct;
+      if (idx < 3) {
+        pct = topPcts[idx];
+      } else {
+        pct = Math.max(0.1, Number((topPcts[2] - (idx - 2) * 0.25 - Math.random() * 0.1).toFixed(1)));
+      }
+      let mins = 0;
+      if (idx < 3) {
+        if (idx === 0) mins = randInt(3, Math.max(3, remainingScreen - 4));
+        else if (idx === 1) mins = randInt(2, Math.max(2, remainingScreen - 2));
+        else mins = Math.max(1, remainingScreen);
+        remainingScreen = Math.max(0, remainingScreen - mins);
+      } else {
+        mins = Math.random() < 0.35 ? randInt(1, 2) : 0;
+      }
+      return {
+        ...app,
+        pct: pct.toFixed(1).replace('.', ',') + '%',
+        mins,
+        subtitle: formatMinWord(mins)
+      };
+    });
+  }
+
+  function drawGraph(svgId) {
+    const svg = document.getElementById(svgId);
+    const xNow = 165, yTop = 20, yBottom = 122;
+    const yNow = yBottom - ((state.level / 100) * (yBottom - yTop));
+    svg.innerHTML = `
+      <line x1="8" y1="${yTop}" x2="292" y2="${yTop}" stroke="#333" stroke-width="1"/>
+      <line x1="8" y1="${yBottom}" x2="292" y2="${yBottom}" stroke="#333" stroke-width="1"/>
+      <text x="297" y="${yTop + 4}" fill="#888" font-size="11">100</text>
+      <text x="297" y="${yBottom + 4}" fill="#888" font-size="11">0</text>
+      <text x="294" y="${yBottom + 17}" fill="#888" font-size="11">(%)</text>
+      <path d="M 8 ${yBottom} L 8 ${yTop + 2} L 65 ${yTop + 34} L 120 ${yTop + 56} L ${xNow} ${yNow} L ${xNow} ${yBottom} Z" fill="rgba(191,219,254,0.72)"/>
+      <path d="M ${xNow} ${yBottom} L ${xNow} ${yNow} L 245 ${yBottom - 16} L 285 ${yBottom} Z" fill="rgba(82,82,91,0.55)"/>
+      <line x1="${xNow}" y1="${yNow}" x2="290" y2="${yBottom - 4}" stroke="#60a5fa" stroke-width="2" stroke-dasharray="3 4"/>
+      <line x1="${xNow}" y1="${yTop}" x2="${xNow}" y2="${yBottom}" stroke="#e5e5e5" stroke-width="1.5"/>
+      <rect x="4" y="2" width="40" height="17" rx="8.5" fill="#2a2a2e"/>
+      <text x="24" y="14" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">⚡100</text>
+      <rect x="${xNow + 6}" y="${Math.max(yTop, yNow - 12)}" width="40" height="20" rx="10" fill="#e5e5e5"/>
+      <text x="${xNow + 26}" y="${Math.max(yTop + 14, yNow + 2)}" text-anchor="middle" fill="#000" font-size="11" font-weight="700">${state.level}%</text>
+    `;
+  }
+
+  function renderAppRow(app, showSubtitle) {
+    const textColor = app.bg === '#FFDD2D' || app.bg === '#FACC15' ? '#111' : '#fff';
+    const iconHtml = app.img
+      ? `<img src="${app.img}" alt="${app.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="width:36px;height:36px;border-radius:10px;object-fit:cover;margin-right:14px;flex-shrink:0;"><div class="app-icon" style="display:none;background:${app.bg};color:${textColor};">${app.icon || app.name[0]}</div>`
+      : `<div class="app-icon" style="background:${app.bg};color:${textColor};">${app.icon}</div>`;
+    return `
+      <div class="app-row">
+        ${iconHtml}
+        <div class="app-info">
+          <div class="app-name">${app.name}</div>
+          ${showSubtitle ? `<div class="app-sub">${app.subtitle}</div>` : ''}
+        </div>
+        <div class="app-pct">${app.pct}</div>
+      </div>
+    `;
+  }
+
+  function renderBattery() {
+    const used = Math.max(0, 100 - state.level);
+    const remMins = Math.round(state.level * (state.powerSave ? 9.5 : 7.36));
+    const remText = state.charging ? 'Идёт зарядка' : `Осталось: ${formatDuration(remMins)}`;
+    const elapsedText = formatDuration(state.elapsedTotalMinutes);
+    const offMins = Math.max(0, state.elapsedTotalMinutes - state.screenMinutes);
+
+    document.getElementById('mainPercent').textContent = `${state.level}%`;
+    document.getElementById('mainRemaining').textContent = remText;
+    document.getElementById('mainProgress').style.width = `${state.level}%`;
+    document.getElementById('fullChargeHint').textContent = `Полный заряд будет сохраняться примерно ${formatDuration(state.powerSave ? 960 : 740)}`;
+    document.getElementById('periodLabel').textContent = state.period;
+    document.getElementById('lastChargeMeta').innerHTML = `Уровень последней зарядки: 100%<br>Зарядка остановлена ${elapsedText} назад`;
+    document.getElementById('mainGraphFooter').textContent = remText;
+    document.getElementById('mainUsagePct').textContent = `Использование аккумулятора: ${used}%`;
+    document.getElementById('powerSaveBtn').classList.toggle('active', state.powerSave);
+    document.getElementById('powerSaveLabel').textContent = state.powerSave ? 'Выключить энергосбережение' : 'Включить энергосбережение';
+    document.getElementById('powerSaveSwitch').checked = state.powerSave;
+    document.getElementById('protectionLabel').textContent = state.protection;
+
+    document.getElementById('mainAppsList').innerHTML = state.apps.slice(0, 3).map(a => renderAppRow(a, false)).join('');
+    document.getElementById('detailsTopTitle').textContent = state.period;
+    document.getElementById('detailsHeaderTitle').textContent = `Использовано ${used}% за ${elapsedText}`;
+    document.getElementById('detailsScreenTimes').innerHTML = `Время работы экрана: ${state.screenMinutes} мин.<br>Время с выключенным экраном: ${formatDuration(offMins)}`;
+    document.getElementById('detailsGraphFooter').textContent = remText;
+    document.getElementById('detailsAppsList').innerHTML = state.apps.map(a => renderAppRow(a, true)).join('');
+
+    drawGraph('mainGraphSvg');
+    drawGraph('detailsGraphSvg');
+    if (typeof renderDeviceUsage === 'function') renderDeviceUsage();
+  }
+
+  function syncPowerSave(val) { state.powerSave = val; renderBattery(); }
+  function togglePowerSave() { state.powerSave = !state.powerSave; renderBattery(); }
+
+  function openPeriodModal() {
+    const body = ['С момента последней зарядки', 'Сегодня', 'За последние 7 дней'].map(p =>
+      `<div class="modal-option" onclick="selectPeriod('${p}')"><span>${p}</span><span>${state.period === p ? '✓' : ''}</span></div>`
+    ).join('');
+    showModal('Период статистики', body);
+  }
+  function selectPeriod(p) { state.period = p; generateApps(); renderBattery(); hideModal(); }
+
+  function openSimpleModal(title, options, key) {
+    const body = options.map(opt =>
+      `<div class="modal-option" onclick="selectSimpleOption('${key || ''}', '${opt}')"><span>${opt}</span><span>${key === 'protection' && state.protection === opt ? '✓' : ''}</span></div>`
+    ).join('');
+    showModal(title, body);
+  }
+  function selectSimpleOption(key, opt) { if (key === 'protection') state.protection = opt; renderBattery(); hideModal(); }
+
+  function openInfoModal(title, html) {
+    showModal(title, `<div style="font-size:15px;color:#d4d4d4;line-height:1.55;">${html}</div>`);
+  }
+
+  function openManualBatteryModal() {
+    showModal('Заряд аккумулятора (%)', `
+      <div style="text-align:center;font-size:32px;font-weight:700;" id="manualPctVal">${state.level}%</div>
+      <input type="range" min="1" max="100" value="${state.level}" class="range-input" oninput="state.level=Number(this.value);document.getElementById('manualPctVal').textContent=this.value+'%';renderBattery();">
+    `);
+  }
+
+  function showModal(title, bodyHtml) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = bodyHtml;
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+  function hideModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+  function closeModal(e) { if (e.target.id === 'modalBackdrop') hideModal(); }
+
+  if (navigator.getBattery) {
+    navigator.getBattery().then(battery => {
+      const sync = () => {
+        state.level = Math.round(battery.level * 100);
+        state.charging = battery.charging;
+        renderBattery();
+      };
+      sync();
+      battery.addEventListener('levelchange', sync);
+      battery.addEventListener('chargingchange', sync);
+    }).catch(() => {});
+  }
+
+  renderSettings();
+  generateApps();
+  renderBattery();
+</script>
+</body>
+</html>
